@@ -1,0 +1,15 @@
+{
+  "documents": [
+    {
+      "document_id": "JPS-TEST-001",
+      "provider": "JPS",
+      "filename": "sample_jps_energy.txt",
+      "title": "Fictional Energy Conservation Test",
+      "category": "energy_conservation",
+      "source_type": "fictional_test",
+      "source_url": null,
+      "approval_status": "test_only",
+      "version": "1.0"
+    }
+  ]
+}
