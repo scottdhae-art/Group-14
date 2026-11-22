@@ -1,0 +1,24 @@
+
+{
+    "bill_type": "Electricity Bill",
+    "customer_name": "Enrique Ennis",
+    "account_number": "1001",
+    "utility_provider": "Jamaica Public Service (JPS)",
+    "billing_period": "October 1 - October 31, 2026",
+    "bill_date": "November 1, 2026",
+    "due_date": "November 20, 2026",
+    "meter_reading_previous": 4250,
+    "meter_reading_current": 4500,
+    "electricity_consumption_kwh": 250,
+    "charges": {
+        "energy_charge": 5000.00,
+        "fuel_charge": 2000.00,
+        "service_charge": 600.00,
+        "fixed_adjustment": 250.00
+    },
+    "subtotal": 7850.00,
+    "tax_rate": 0.15,
+    "tax_amount": 1177.50,
+    "total_amount_due": 9027.50,
+    "currency": "JMD"
+}

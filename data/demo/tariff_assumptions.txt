@@ -1,0 +1,42 @@
+
+EIDO AI CUSTOMER ASSISTANT
+ENRIQUE ENNIS - DATA & SAMPLE BILL DEVELOPER
+
+ELECTRICITY TARIFF ASSUMPTIONS
+
+Currency: Jamaican Dollars (JMD)
+
+Energy Rate: $20.00 per kWh
+Fuel Rate: $8.00 per kWh
+Service Charge: $600.00
+Fixed Adjustment: $250.00
+Tax Rate: 15%
+
+BILL CALCULATION
+
+Energy Charge = Units Used x Energy Rate
+Fuel Charge = Units Used x Fuel Rate
+
+Subtotal = Energy Charge + Fuel Charge
+           + Service Charge + Fixed Adjustment
+
+Tax = Subtotal x Tax Rate
+
+Total Bill = Subtotal + Tax
+
+EXAMPLE
+
+Electricity Usage: 250 kWh
+Energy Charge: $5,000.00
+Fuel Charge: $2,000.00
+Service Charge: $600.00
+Fixed Adjustment: $250.00
+Subtotal: $7,850.00 
+Tax: $1,177.50
+
+Total Bill: JMD $9,027.50
+
+NOTE:
+These are fictional project demonstration rates.
+They are not official JPS tariff rates or an actual
+utility-issued bill.
