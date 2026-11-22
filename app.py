@@ -10,17 +10,116 @@ selected_provider = st.query_params.get("provider")
 
 if selected_provider == "JPS":
     st.image("https://cdn.brandfetch.io/id8Wii_Vrl/w/2015/h/684/theme/light/logo.png?c=1dxbfHSJFAPEGdCLU4o5B", width=200)
+    
+    st.markdown(
+        """
+        <h1 style = "text-align: center; "> Welcome to JPS Support! </h1>
+        <p style="text-align: center;">
+            Your electricity service assistant. Get help understanding your bills,
+            electricity services and general enquiries.
+        </p>
+        """,
+        unsafe_allow_html= True
+    )
+    
+    with st.sidebar:
+        st.title("EIDO 😇")
+        st.divider()
+        
+        st.subheader("Navigation")
+        
+        page = st.radio(
+            "Select a section:",
+            ["Chat", "Sample Bill", "About Eido", "Help & Support"]
+        )
+        
+        if page == "Chat":
+            st.title("How can we help you today?")
+        
+        
+        elif page == "Sample Bill":
+            st.title("Sample Electricity Bill")
+        
+        elif page == "About Eido":
+            st.title("About Eido")
+        
+        elif page == "Help & Support":
+            st.title("Help & Support")
+    
+    
+    col5, col6, col7 = st.columns(3)
+    
+    with col5:
+        with st.container(border=True):
+            st.markdown("### 💡 Electricity-Saving Tips")
+            st.write("Learn practical ways to conserve electricity")
+    
+    with col6:
+        with st.container(border=True):
+            st.markdown("### 🧾 Understanding Your Bill")
+            st.write("Understand your electricity charges, usage and bill breakdown")
+    
+    with col7:
+        with st.container(border=True):
+            st.markdown("### ⚡ Outage Reporting")
+            st.write("Learn how to report electricity outages and service problems.")
+    
+    st.markdown("---")
+
+    st.subheader("JPS Support Assistant")
+
+    st.write(
+        "Hello! I'm Eido, your JPS support assistant. "
+        "How can I help you today?"
+    )
+    user_question = st.chat_input("Ask EIDO a question...")
+    
+    if user_question:
+        st.chat_message("user").write(user_question)
+        st.chat_message("assistant").write(
+            "Hey! Welcome to EIDO! 💛 "
+            "Let's get your question sorted out!"
+        )
+
 
 elif selected_provider == "Digicel":
     st.image("https://cdn.brandfetch.io/idSjsHlTo-/w/820/h/257/theme/dark/logo.png?c=1dxbfHSJFAPEGdCLU4o5B", width=200)
+    st.markdown(
+        """
+        <h1 style = "text-align: center; "> Welcome to Digicel Support </h1>
+        <p style = "text-align: center; ">
+            Your Digicel assistant. Get help understanding your bills, internet services and general inquiries.
+        </p>
+        """,
+        unsafe_allow_html= True
+    )
 
 elif selected_provider == "Flow":
     st.image("https://cdn.bitrefill.com/primg/w360h216/flow-jamaica.webp", width=200)
+    st.markdown(
+            """
+            <h1 style = "text-align: center; "> Welcome to Flow Support </h1>
+            <p style = "text-align: center; ">
+                Your Flow assistant. Get help understanding your bills, internet/phone services and general inquiries.
+            </p>
+            """,
+            unsafe_allow_html= True
+        )
 
 elif selected_provider == "NWC":
     st.image("https://jis.gov.jm/media/nwc-logo.jpg?utm_source=chatgpt.com", width=200)
+    st.markdown(
+            """
+            <h1 style = "text-align: center; "> Welcome to NWC Support </h1>
+            <p style = "text-align: center; ">
+                Your water service assistant. Get help understanding your bills, water services and general inquiries.
+            </p>
+            """,
+            unsafe_allow_html= True
+        )
 
 else:
+    # HOME SCREEN
     banner_left, banner_center, banner_right = st.columns([1, 2, 1])
     
     with banner_center:
