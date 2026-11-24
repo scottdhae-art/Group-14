@@ -1,12 +1,65 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="EIDO - Smart Utility Assistant",
+    page_title="Eido - Smart Utility Assistant",
     page_icon="💡",
     layout="wide"
 )
 
 selected_provider = st.query_params.get("provider")
+
+if selected_provider in ["JPS", "Digicel", "Flow", "NWC"]:
+    
+    st.markdown(
+    """
+    <style>
+    
+    div[data-testid="stButton"] {
+        display: flex;
+        justify-content: flex-end;
+    }
+    
+    div[data-testid="stButton"] > button {
+        background-color: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 5px 10px;
+        min-height: 35px;
+        width: auto;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    
+    div[data-testid="stButton"] > button:hover {
+        background-color: rgba(128, 128, 128, 0.12);
+        border: none;
+    }
+    
+    </style>
+    
+    """,
+    unsafe_allow_html=True
+    )
+    
+    spacer1, nav1, nav2, nav3 = st.columns([7, 1, 1, 1])
+    
+    if "current_page" not in st.session_state:
+        st.session_state.current_page = "Support"
+    
+    with nav1:
+        if st.button("Home"):
+            st.query_params.clear()
+            st.rerun()
+    
+    with nav2:
+        if st.button("Support"):
+            st.session_state.current_page = "Support"
+
+    with nav3:
+        if st.button("Contact"):
+            st.session_state.current_page = "Contact"
+
 
 if selected_provider == "JPS":
     st.image("https://cdn.brandfetch.io/id8Wii_Vrl/w/2015/h/684/theme/light/logo.png?c=1dxbfHSJFAPEGdCLU4o5B", width=200)
@@ -22,29 +75,7 @@ if selected_provider == "JPS":
         unsafe_allow_html= True
     )
     
-    with st.sidebar:
-        st.title("EIDO 😇")
-        st.divider()
-        
-        st.subheader("Navigation")
-        
-        page = st.radio(
-            "Select a section:",
-            ["Chat", "Sample Bill", "About Eido", "Help & Support"]
-        )
-        
-        if page == "Chat":
-            st.title("How can we help you today?")
-        
-        
-        elif page == "Sample Bill":
-            st.title("Sample Electricity Bill")
-        
-        elif page == "About Eido":
-            st.title("About Eido")
-        
-        elif page == "Help & Support":
-            st.title("Help & Support")
+    
     
     
     col5, col6, col7 = st.columns(3)
@@ -77,34 +108,111 @@ if selected_provider == "JPS":
     if user_question:
         st.chat_message("user").write(user_question)
         st.chat_message("assistant").write(
-            "Hey! Welcome to EIDO! 💛 "
+            "Hey! Welcome to Eido! 💛 "
             "Let's get your question sorted out!"
         )
 
 
 elif selected_provider == "Digicel":
+    
     st.image("https://cdn.brandfetch.io/idSjsHlTo-/w/820/h/257/theme/dark/logo.png?c=1dxbfHSJFAPEGdCLU4o5B", width=200)
+    
     st.markdown(
         """
+        
         <h1 style = "text-align: center; "> Welcome to Digicel Support </h1>
         <p style = "text-align: center; ">
-            Your Digicel assistant. Get help understanding your bills, internet services and general inquiries.
+            Your mobile services assistant. Get help with mobile services, data support and general inquiries.
         </p>
+        
         """,
         unsafe_allow_html= True
     )
+    col8, col9, col10 = st.columns(3)
+    
+    with col8:
+        with st.container(border=True):
+            st.markdown("### Mobile Services")
+            st.write("Learn about mobile services and general mobile support.")
+    
+    with col9:
+        with st.container(border=True):
+            st.markdown("### Mobile Data Support")
+            st.write("Get guidance on mobile data and connectivity")
+    
+    with col10:
+        with st.container(border=True):
+            st.markdown("### Account & Service Help")
+            st.write("Find general guidance about Digicel Services.")
+    
+    st.markdown("---")
+    
+    st.subheader("Digicel Support Assistant")
+    
+    st.write(
+        "Hello! I'm Eido, your mobile support assistant. "
+        "How can I help you today?"
+    )
+    user_question = st.chat_input("Ask EIDO a question...")
+        
+    if user_question:
+        st.chat_message("user").write(user_question)
+        st.chat_message("assistant").write(
+            "Hey! Welcome to Eido! 💛 "
+            "Let's get your question sorted out!"
+        )
+
 
 elif selected_provider == "Flow":
     st.image("https://cdn.bitrefill.com/primg/w360h216/flow-jamaica.webp", width=200)
+    
     st.markdown(
             """
+            
             <h1 style = "text-align: center; "> Welcome to Flow Support </h1>
             <p style = "text-align: center; ">
                 Your Flow assistant. Get help understanding your bills, internet/phone services and general inquiries.
             </p>
+            
             """,
             unsafe_allow_html= True
         )
+    
+    col11, col12, col13 = st.columns(3)
+    
+    with col11:
+        with st.container(border=True):
+            st.markdown("### Internet Troubleshooting")
+            st.write("Get guidance on common internet connection problems.")
+    
+    with col12:
+        with st.container(border=True):
+            st.markdown("### Internet Service Support")
+            st.write("Learn more about Flow internet services and general support")
+    
+    with col13:
+        with st.container(border=True):
+            st.markdown("### Connectivity Guidance")
+            st.write("Find helpful information about connectivity and service issues.")
+    
+    st.markdown("---")
+        
+    st.subheader("Flow Support Assistant")
+        
+    st.write(
+        "Hello! I'm Eido, your Flow support assistant. "
+        "How can I help you today?"
+    )
+    user_question = st.chat_input("Ask EIDO a question...")
+            
+    if user_question:
+        st.chat_message("user").write(user_question)
+        st.chat_message("assistant").write(
+            "Hey! Welcome to Eido! 💛 "
+            "Let's get your question sorted out!"
+        )
+
+
 
 elif selected_provider == "NWC":
     st.image("https://jis.gov.jm/media/nwc-logo.jpg?utm_source=chatgpt.com", width=200)
@@ -116,6 +224,45 @@ elif selected_provider == "NWC":
             </p>
             """,
             unsafe_allow_html= True
+        )
+    
+    
+    col14, col15, col16 = st.columns(3)
+    
+    
+    with col14:
+        with st.container(border=True):
+            st.markdown("### Water Service Information")
+            st.write("Learn about water services, supply and general inquiries.")
+    
+    
+    with col15:
+        with st.container(border=True):
+            st.markdown("### Reporting Service Problems")
+            st.write("Find guidance on reporting leaks, water disruptions and other service problems.")
+    
+    
+    with col16:
+        with st.container(border=True):
+            st.markdown("### Water Conservation")
+            st.write("Discover practical ways to conserve water and reduce wastage.")
+    
+    
+    st.markdown("---")
+        
+    st.subheader("National Water Commission Support Assistant")
+        
+    st.write(
+        "Hello! I'm Eido, your water service support assistant. "
+        "How can I help you today?"
+    )
+    user_question = st.chat_input("Ask EIDO a question...")
+            
+    if user_question:
+        st.chat_message("user").write(user_question)
+        st.chat_message("assistant").write(
+            "Hey! Welcome to Eido! 💛 "
+            "Let's get your question sorted out!"
         )
 
 else:
@@ -306,6 +453,15 @@ else:
         """
         <p style="text-align: center; color: #888; font-size: 11px;">
             Eido was developed for educational purposes.
+        </p>
+        """,
+        unsafe_allow_html=True
+    )
+    
+    st.markdown(
+        """
+        <p style ="text-align: center; color: #888; font-size: 11px;">
+            Copyright © 2026 Eido Personal. All rights reserved.
         </p>
         """,
         unsafe_allow_html=True
