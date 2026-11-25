@@ -1,0 +1,7 @@
+FICTIONAL TEST DOCUMENT - NOT OFFICIAL FLOW POLICY
+
+Broadband customers may experience internet connectivity problems.
+
+Checking cable connections and restarting network equipment are examples of general troubleshooting procedures.
+
+This document is for software testing only.
