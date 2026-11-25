@@ -1,0 +1,7 @@
+FICTIONAL TEST DOCUMENT - NOT OFFICIAL DIGICEL POLICY
+
+Mobile network customers may experience difficulties accessing mobile data.
+
+Checking mobile data settings and network signal strength are examples of general troubleshooting procedures.
+
+This document is for software testing only.
