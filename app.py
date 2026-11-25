@@ -3,6 +3,7 @@ from screens.jps import show_jps
 from screens.digicel import show_digicel
 from screens.flow import show_flow
 from screens.nwc import show_nwc
+from components.prototype_notice import show_prototype_notice
 
 
 st.set_page_config(

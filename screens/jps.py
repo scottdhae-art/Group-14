@@ -1,5 +1,5 @@
 import streamlit as st
-
+from components.chat_interface import show_chat_interface
 
 def show_jps():
 
@@ -37,19 +37,5 @@ def show_jps():
     
     
     st.markdown("---")
-
-    st.subheader("JPS Support Assistant")
-
-    st.write(
-        "Hello! I'm Eido, your JPS support assistant. "
-        "How can I help you today?"
-    )
     
-    user_question = st.chat_input("Ask EIDO a question...")
-    
-    if user_question:
-        st.chat_message("user").write(user_question)
-        st.chat_message("assistant").write(
-            "Hey! Welcome to Eido! 💛 "
-            "Let's get your question sorted out!"
-        )
+    show_chat_interface("JPS")

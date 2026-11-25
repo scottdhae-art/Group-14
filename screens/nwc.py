@@ -1,5 +1,5 @@
 import streamlit as st
-
+from components.chat_interface import show_chat_interface
 
 def show_nwc():
 
@@ -40,18 +40,4 @@ def show_nwc():
     
     st.markdown("---")
     
-    st.subheader("National Water Commission Support Assistant")
-    
-    st.write(
-        "Hello! I'm Eido, your water service support assistant. "
-        "How can I help you today?"
-    )
-    
-    user_question = st.chat_input("Ask EIDO a question...")
-    
-    if user_question:
-        st.chat_message("user").write(user_question)
-        st.chat_message("assistant").write(
-            "Hey! Welcome to Eido! 💛 "
-            "Let's get your question sorted out!"
-        )
+    show_chat_interface("NWC")
