@@ -1,0 +1,22 @@
+Fixing Digicel Jamaica Mobile Data Problems
+
+What should I do if my Digicel mobile data isn't working?
+
+Steps 
+
+1. Turn off Wi-Fi so you can test your mobile connection.
+2. Open Settings. On Android, look under Network & internet or
+   Connections. Make sure Mobile data is turned on.
+3. Check whether you have a signal and can see a data indicator
+   such as 4G. If the signal is weak, try another location.
+4. Turn Airplane mode on, wait 10 seconds, then turn it off.
+   Try opening a webpage again. If it still won't load, restart
+   your phone.
+5. If you can connect to Wi-Fi, open MyDigicel and check your
+   data usage and active plan details.
+6. If mobile data still won't work, contact Digicel Jamaica
+   Customer Care. Dial 100 or 145 from a Digicel phone.
+
+What should I tell Digicel when I call?
+Tell them your area, when the problem started, whether calls and
+texts still work, and which of the steps you already tried.

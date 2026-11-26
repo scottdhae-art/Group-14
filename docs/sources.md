@@ -16,9 +16,26 @@
 
 
 #DIGICEL 
+
 - `data/knowledge_base/digicel/contact_customer_care.txt` — [Digicel Jamaica Customer Complaints Policy](https://www.datocms-assets.com/170482/1770878147-digicel-jamaica-customer-complaints-policy-december-31-2025.pdf)
 
 - `data/knowledge_base/digicel/top_up_online.txt` — [Digicel Jamaica Online Top Up](https://topup.digicelgroup.com/en/jm/us/) and [Digicel Jamaica Customer Complaints Policy](https://www.datocms-assets.com/170482/1770878147-digicel-jamaica-customer-complaints-policy-december-31-2025.pdf)
+
+
+- `data/knowledge_base/digicel/check_balance_and_data.txt` — [MyDigicel app listing](https://play.google.com/store/apps/details?id=com.digicel.selfcare.mobile) and [Digicel Jamaica Customer Complaints Policy](https://www.datocms-assets.com/170482/1770878147-digicel-jamaica-customer-complaints-policy-december-31-2025.pdf)
+
+
+- `data/knowledge_base/digicel/activate_data_plan.txt` — [Digicel Getting Started Guide — MyDigicel app features](https://www.digicelgroup.com/api/assets/digicel-personal/e47b377d-d215-4918-b469-7e5f20a5d1dc/digicel%2B-getting-started-guide.pdf?version=1)
+
+
+- `data/knowledge_base/digicel/pay_postpaid_bill.txt` — [MyDigicel app listing](https://apps.apple.com/jm/app/mydigicel/id1039460951) and [Digicel Jamaica Customer Complaints Policy](https://www.datocms-assets.com/170482/1770878147-digicel-jamaica-customer-complaints-policy-december-31-2025.pdf)
+
+
+- `data/knowledge_base/digicel/mobile_data_not_working.txt` — [Google Android mobile data troubleshooting](https://support.google.com/android/answer/2651367), [MyDigicel app listing](https://play.google.com/store/apps/details?id=com.digicel.selfcare.mobile) and [Digicel Jamaica Customer Complaints Policy](https://www.datocms-assets.com/170482/1770878147-digicel-jamaica-customer-complaints-policy-december-31-2025.pdf)
+
+
+- `data/knowledge_base/digicel/report_lost_or_stolen_phone.txt` — [Digicel Jamaica Customer Complaints Policy](https://www.datocms-assets.com/170482/1770878147-digicel-jamaica-customer-complaints-policy-december-31-2025.pdf) and [Jamaica Observer — Digicel on reporting stolen phones](https://www.jamaicaobserver.com/2022/12/08/stolen-phones-wont-work-anymore/)
+
 
 #FLOW
 
