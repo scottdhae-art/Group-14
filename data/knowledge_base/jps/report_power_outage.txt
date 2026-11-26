@@ -1,0 +1,16 @@
+Reporting a JPS Power Outage
+
+How do I report a power outage?
+
+You can report and track a power outage using the MyJPS mobile app
+or the MyJPS web portal at https://myjps.myjps.net.
+
+Steps 
+
+1. Open the JPS Customer Centre for Residents and select Report an Outage.
+2. Under Report a Power Outage, follow the link to the MyJPS app. 
+If you already have the app, open it directly.
+3. Use the app’s Drop-a-pin feature to mark the affected location and submit the report. 
+Have your JPS account number ready if prompted.
+4. After reporting it, check the live outage map in the app for restoration updates.
+If you can’t use the app, call JPS Customer Care and have your account number ready if available.
