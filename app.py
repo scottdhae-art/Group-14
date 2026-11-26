@@ -4,6 +4,9 @@ from screens.digicel import show_digicel
 from screens.flow import show_flow
 from screens.nwc import show_nwc
 from components.prototype_notice import show_prototype_notice
+from components.theme import apply_theme
+from components.theme import show_footer
+
 
 
 st.set_page_config(
@@ -14,58 +17,98 @@ st.set_page_config(
 
 selected_provider = st.query_params.get("provider")
 
+
 def select_provider():
+
     if selected_provider in ["JPS", "Digicel", "Flow", "NWC"]:
-        
+
+        # NAVIGATION STYLING
         st.markdown(
-        """
-        <style>
-        
-        div[data-testid="stButton"] {
-            display: flex;
-            justify-content: flex-end;
-        }
-        
-        div[data-testid="stButton"] > button {
-            background-color: transparent;
-            border: none;
-            box-shadow: none;
-            padding: 5px 10px;
-            min-height: 35px;
-            width: auto;
-            font-size: 14px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-        
-        div[data-testid="stButton"] > button:hover {
-            background-color: rgba(128, 128, 128, 0.12);
-            border: none;
-        }
-        
-        </style>
-        
-        """,
-        unsafe_allow_html=True
+            """
+            <style>
+
+            /* NAVIGATION MENU BUTTON */
+            .st-key-navigation_menu
+            div[data-testid="stPopover"] > button {
+
+                background-color: transparent !important;
+                color: #FFFFFF !important;
+
+                border: 1px solid #C66BDA !important;
+                border-radius: 8px !important;
+
+                box-shadow: none !important;
+
+                padding: 8px 18px !important;
+
+                width: auto !important;
+                min-width: 90px !important;
+                height: 40px !important;
+
+                font-size: 15px !important;
+            }
+
+            /* NAVIGATION DROPDOWN BUTTONS */
+            .st-key-navigation_menu
+            div[data-testid="stPopoverBody"] button {
+
+                background-color: #171020 !important;
+                color: #FFFFFF !important;
+
+                border: 1px solid #9E5BC9 !important;
+                border-radius: 8px !important;
+
+                width: 100% !important;
+                min-height: 40px !important;
+
+                box-shadow: none !important;
+            }
+
+            /* NAVIGATION HOVER EFFECT */
+            .st-key-navigation_menu
+            div[data-testid="stPopoverBody"] button:hover {
+
+                background-color: #A64BD6 !important;
+                border-color: #FF8AD8 !important;
+                color: #FFFFFF !important;
+            }
+
+            </style>
+            """,
+            unsafe_allow_html=True
         )
-        
-        spacer1, nav1, nav2, nav3 = st.columns([7, 1, 1, 1])
-        
+
         if "current_page" not in st.session_state:
             st.session_state.current_page = "Support"
-        
-        with nav1:
-            if st.button("Home"):
-                st.query_params.clear()
-                st.rerun()
-        
-        with nav2:
-            if st.button("Support"):
-                st.session_state.current_page = "Support"
 
-        with nav3:
-            if st.button("Contact"):
-                st.session_state.current_page = "Contact"
+        spacer1, menu_col = st.columns([7, 1])
+
+        with menu_col:
+
+            # NAVIGATION CONTAINER
+            with st.container(key="navigation_menu"):
+
+                with st.popover("☰"):
+
+                    if st.button(
+                        "Home",
+                        key=f"{selected_provider}_home"
+                    ):
+                        st.query_params.clear()
+                        st.rerun()
+
+                    if st.button(
+                        "Support",
+                        key=f"{selected_provider}_support"
+                    ):
+                        st.session_state.current_page = "Support"
+
+                    if st.button(
+                        "Contact",
+                        key=f"{selected_provider}_contact"
+                    ):
+                        st.session_state.current_page = "Contact"
+
 
 
 def show_welcome_screen():
@@ -75,44 +118,8 @@ def show_welcome_screen():
     banner_left, banner_center, banner_right = st.columns([0.2, 5, 0.2])
 
     with banner_center:
-        st.markdown("""
-            <style>
-                .stApp{
-                    background:
-                        radial-gradient(ellipse at 10% 20%, rgba(160, 40, 220, 0.25), transparent 40%),
-                        radial-gradient(ellipse at 90% 80%, rgba(255, 70, 130, 0.20), transparent 40%),
-                        radial-gradient(ellipse at 80% 10%, rgba(255, 140, 40, 0.15), transparent 35%),
-                        #100D19;
-                    background-size: 300% 300%;
-                    animation: cosmicDrift 3s ease-in-out infinite alternate;
-                    color: #F4EEF8;
-                    }
-                    
-                    header[data-testid="stHeader"] {
-                        background-color: #100D19;
-                    }
-                    
-                    @keyframes cosmicDrift {
-                        0% {
-                            background-position: 0% 50%;
-                        }
-                        100% {
-                            background-position: 100% 50%;
-                        }
-                    }
-                    div[data-testid="stImage"] {
-                    position: fixed;
-                    top: 15px;
-                    left: 20px;
-                    z-index: 999999;
-                    }
-                </style>
-                """, 
-                unsafe_allow_html=True
-            )
-            
-        st.image("assets/eido_logo.png", width=150)
-            
+        
+        
         st.markdown(
             """
             <div style="text-align: center;">
@@ -151,13 +158,14 @@ def show_welcome_screen():
                         padding: 25px;
                         border-radius: 15px;
                         text-align: center;
-                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                        border: 1px solid rgba(192, 68, 255, 0.65);
+                        box-shadow: 0 0 12px rgba(192, 68, 255, 0.35);
                         transition: all 0.3s ease;
                     }
                 
                     .jps:hover{
                         transform: translateY(-5px);
-                        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+                        box-shadow: 0 8px 22px rgba(255, 90, 180, 0.4);
                     }
                 
                     .jps img {
@@ -189,13 +197,14 @@ def show_welcome_screen():
                         padding: 25px;
                         border-radius: 15px;
                         text-align: center;
-                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                        border: 1px solid rgba(192, 68, 255, 0.65);
+                        box-shadow: 0 0 12px rgba(192, 68, 255, 0.35);
                         transition: all 0.3s ease;
                     }
                     
                     .digi:hover{
                         transform: translateY(-5px);
-                        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+                        box-shadow: 0 8px 22px rgba(255, 90, 180, 0.4);
                     }
                     
                     
@@ -227,13 +236,14 @@ def show_welcome_screen():
                         padding: 25px;
                         border-radius: 15px;
                         text-align: center;
-                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                        border: 1px solid rgba(192, 68, 255, 0.65);
+                        box-shadow: 0 0 12px rgba(192, 68, 255, 0.35);
                         transition: all 0.3s ease;
                     }
                     
                     .flow:hover{
                         transform: translateY(-5px);
-                        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+                        box-shadow: 0 8px 22px rgba(255, 90, 180, 0.4);
                     }
                     
                     .flow img {
@@ -263,13 +273,14 @@ def show_welcome_screen():
                         padding: 25px;
                         border-radius: 15px;
                         text-align: center;
-                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                        border: 1px solid rgba(192, 68, 255, 0.65);
+                        box-shadow: 0 0 12px rgba(192, 68, 255, 0.35);
                         transition: all 0.3s ease;
                     }
                     
                     .nwc:hover{
                         transform: translateY(-5px);
-                        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+                        box-shadow: 0 8px 22px rgba(255, 90, 180, 0.4);
                     }
                     .nwc img {
                         width: 130%;
@@ -282,33 +293,42 @@ def show_welcome_screen():
             )
 
 
-        st.divider()
         st.markdown(
             """
-            <p style="text-align: center; color: #666; font-size: 13px;">
-                🔒 Your privacy matters. Eido is a research prototype and does not access live utility accounts.
-            </p>
+            <style>
+                @keyframes movingGlow {
+                    0% {
+                        background-position: 0% 50%;
+                    }
+                    100% {
+                        background-position: 200% 50%;
+                    }
+                }
+
+                .footer-divider {
+                    width: 100%;
+                    height: 2px;
+                    margin: 28px auto 38px;
+                    background: linear-gradient(
+                        90deg,
+                        transparent,
+                        #C044FF,
+                        #FF5AB4,
+                        transparent,
+                        #C044FF
+                    );
+                    background-size: 200% 100%;
+                    animation: movingGlow 4s linear infinite;
+                    box-shadow: 0 0 8px rgba(192, 68, 255, 0.5);
+                }
+            </style>
+
+            <div class="footer-divider"></div>
             """,
             unsafe_allow_html=True
         )
 
-        st.markdown(
-            """
-            <p style="text-align: center; color: #888; font-size: 11px;">
-                Eido was developed for educational purposes.
-            </p>
-            """,
-            unsafe_allow_html=True
-        )
-        
-        st.markdown(
-            """
-            <p style ="text-align: center; color: #888; font-size: 11px;">
-                Copyright © 2026 Eido Personal. All rights reserved.
-            </p>
-            """,
-            unsafe_allow_html=True
-        )
+        show_footer()
 
 if selected_provider == "JPS":
     select_provider()
@@ -327,4 +347,11 @@ elif selected_provider == "NWC":
     show_nwc()
     
 else:
+    apply_theme()
+    
+    col1, col2, col3 = st.columns([1, 2, 1])
+
+    with col2:
+            st.image("assets/eido_logo.png", width=100)
+    
     show_welcome_screen()

@@ -1,41 +1,199 @@
 import streamlit as st
 from components.chat_interface import show_chat_interface
+from components.theme import apply_divider
+from components.theme import show_footer
+
 
 
 def show_digicel():
 
-
-    st.image("https://cdn.brandfetch.io/idSjsHlTo-/w/820/h/257/theme/dark/logo.png?c=1dxbfHSJFAPEGdCLU4o5B", width=200)
-        
     st.markdown(
         """
-        
-        <h1 style = "text-align: center; "> Welcome to Digicel Support </h1>
-        <p style = "text-align: center; ">
-            Your mobile services assistant. Get help with mobile services, data support and general inquiries.
-        </p>
-        
+        <style>
+
+        /* MAIN BACKGROUND */
+        .stApp {
+            background:
+                radial-gradient(
+                    ellipse at 0% 70%,
+                    rgba(190, 65, 255, 0.16),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    ellipse at 100% 40%,
+                    rgba(255, 65, 180, 0.14),
+                    transparent 30%
+                ),
+                #080711;
+
+            color: #FFFFFF;
+        }
+
+        header[data-testid="stHeader"] {
+            background: transparent;
+        }
+
+        .block-container {
+            max-width: 1450px;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        /* WELCOME HEADING */
+        .welcome-title {
+            text-align: center;
+            color: #FFF9EE;
+            font-size: 46px;
+            font-weight: 800;
+            text-shadow:
+                0 0 8px rgba(255, 255, 255, 0.25),
+                0 0 20px rgba(190, 120, 255, 0.18);
+            margin-bottom: 15px;
+        }
+
+        /* DESCRIPTION */
+        .welcome-description {
+            text-align: center;
+            color: #E5DFED;
+            font-size: 18px;
+            margin-bottom: 35px;
+        }
+
+        /* FEATURE CARDS */
+        .feature-card {
+            background: rgba(20, 15, 30, 0.85);
+            border: 1.5px solid #C66BDA;
+            border-radius: 15px;
+            padding: 25px 20px;
+            height: 190px;
+            box-sizing: border-box
+            display: flex  
+
+            box-shadow:
+                0 0 8px rgba(220, 100, 255, 0.25),
+                0 0 18px rgba(255, 90, 190, 0.12);
+
+            transition: 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #FF8AD8;
+
+            box-shadow:
+                0 0 12px rgba(255, 100, 210, 0.45),
+                0 0 25px rgba(180, 90, 255, 0.25);
+
+            transform: translateY(-4px);
+        }
+
+        .feature-card h3 {
+            color: #FFF5FF;
+            font-size: 23px;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .feature-card p {
+            color: #E5DFED;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* DIVIDER */
+        .custom-divider {
+            height: 1px;
+
+            background: linear-gradient(
+                to right,
+                transparent,
+                #C66BDA,
+                #FF8AD8,
+                transparent
+            );
+
+            margin-top: 55px;
+            margin-bottom: 35px;
+        }
+
+        </style>
         """,
-        unsafe_allow_html= True
+        unsafe_allow_html=True
+    )
+
+
+    st.image(
+            "https://cdn.brandfetch.io/idSjsHlTo-/w/820/h/257/theme/dark/logo.png?c=1dxbfHSJFAPEGdCLU4o5B",
+            width=200
         )
-    
-    col8, col9, col10 = st.columns(3)
-    
-    with col8:
-        with st.container(border=True):
-            st.markdown("### Mobile Services")
-            st.write("Learn about mobile services and general mobile support.")
-    
-    with col9:
-            with st.container(border=True):
-                st.markdown("### Mobile Data Support")
-                st.write("Get guidance on mobile data and connectivity")
-    
-    with col10:
-        with st.container(border=True):
-            st.markdown("### Account & Service Help")
-            st.write("Find general guidance about Digicel Services.")
-        
-    st.markdown("---")
-    
+
+    # WELCOME SECTION
+    st.markdown(
+        """
+        <h1 class="welcome-title">
+            Welcome to Digicel Support!
+        </h1>
+
+        <p class="welcome-description">
+            Your mobile services assistant.
+            Get help with mobile services, data support
+            and general enquiries.
+        </p>
+        """,
+        unsafe_allow_html=True
+    )
+
+    # FEATURE CARDS
+    col1, col2, col3 = st.columns(3, gap="medium")
+
+    with col1:
+        st.markdown(
+            """
+            <div class="feature-card">
+                <h3>📱 Mobile Services</h3>
+                <p>
+                    Learn about mobile services and
+                    general mobile support.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with col2:
+        st.markdown(
+            """
+            <div class="feature-card">
+                <h3>📶 Mobile Data Support</h3>
+                <p>
+                    Get guidance on mobile data
+                    and connectivity.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with col3:
+        st.markdown(
+            """
+            <div class="feature-card">
+                <h3>👤 Account & Service Help</h3>
+                <p>
+                    Find general guidance about
+                    Digicel services.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    # CHATBOT
     show_chat_interface("Digicel")
+    
+    # DIVIDER
+    apply_divider()
+    
+    # FOOTER
+    show_footer()
+
