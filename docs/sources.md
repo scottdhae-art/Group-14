@@ -39,5 +39,26 @@
 
 #FLOW
 
+- `data/knowledge_base/flow/contact_customer_care.txt` — [Flow Jamaica Support Overview](https://discoverflow.co/jamaica/support/overview)
+
+
+- `data/knowledge_base/flow/pay_bill_online.txt` — [Flow Jamaica Billing Details and Fast Pay](https://discoverflow.co/jamaica/billing-details), [Flow Jamaica App FAQs](https://discoverflow.co/jamaica/support/faq/apps?term_node_tid_depth=34), [Flow Jamaica E-billing Advisory](https://discoverflow.co/jamaica/e-bill-advisory) and [Flow Jamaica Support Overview](https://discoverflow.co/jamaica/support/overview)
+
+
+- `data/knowledge_base/flow/view_bill_online.txt` — [Flow Jamaica Mobile Apps](https://discoverflow.co/jamaica/mobile/mobile-apps), [Flow Jamaica E-billing Advisory](https://discoverflow.co/jamaica/e-bill-advisory) and [Flow Jamaica Billing Details](https://discoverflow.co/jamaica/billing-details)
+
+
+- `data/knowledge_base/flow/troubleshoot_home_internet.txt` — [Flow Jamaica Internet Speed Test Guide](https://discoverflow.co/jamaica/support-guide/simple-ways-test-your-internet-speed) and [Flow Jamaica Support](https://discoverflow.co/jamaica/support/overview)
+
+
+- `data/knowledge_base/flow/report_internet_outage.txt` — [Flow Jamaica Support](https://discoverflow.co/jamaica/support/overview) and [Flow Jamaica Customer Care](https://discoverflow.co/jamaica/home-phone)
+
+
+- `data/knowledge_base/flow/find_a_store.txt` — [Flow Jamaica Store Locator](https://discoverflow.co/jamaica/find-a-store)
+
+
+- `data/knowledge_base/flow/home_and_road_internet.txt` — [Flow Jamaica Internet + Mobile Plans](https://discoverflow.co/jamaica/internet-bundles) and [Ya’ad & Road Terms and Conditions](https://discoverflow.co/jamaica/terms-and-conditions/yaad-road-terms-conditions)
+
 
 #NWC
+

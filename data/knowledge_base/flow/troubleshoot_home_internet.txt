@@ -1,0 +1,25 @@
+Troubleshooting Flow Home Internet
+
+What should I do if my Flow home internet is slow or keeps disconnecting?
+
+First, restart your router. Once it comes back online, check whether
+the problem happens on one device or on several devices.
+
+Steps
+
+1. Turn off your router or unplug its power cable, then turn it back on.
+2. Wait for the router to start up, then reconnect to your Wi-Fi.
+3. Try opening a website on two devices, such as your phone and laptop.
+4. If the connection works but is slow, open Flow Jamaica’s internet
+   speed test guide and follow the steps to test your connection.
+5. If the problem continues, open the Flow Jamaica Support page and
+   choose Broadband Support. Tell Flow when the problem started,
+   which devices are affected, and what you already tried.
+
+What if the Wi-Fi only gives trouble in one room?
+Try the same device closer to the router. If the connection improves,
+the Wi-Fi signal may be weaker in that room.
+
+What if only my phone is having trouble?
+Turn Wi-Fi off and back on in your phone settings, then reconnect.
+If your other devices work, start by checking the phone’s connection.
