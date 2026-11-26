@@ -1,15 +1,48 @@
 {
-  "documents": [
-    {
-      "document_id": "JPS-TEST-001",
-      "provider": "JPS",
-      "filename": "sample_jps_energy.txt",
-      "title": "Fictional Energy Conservation Test",
-      "category": "energy_conservation",
-      "source_type": "fictional_test",
-      "source_url": null,
-      "approval_status": "test_only",
-      "version": "1.0"
-    }
-  ]
+    "documents": [
+        {
+            "document_id": "JPS-TEST-001",
+            "provider": "JPS",
+            "filename": "sample_jps_energy.txt",
+            "title": "Fictional Energy Conservation Test",
+            "category": "energy_conservation",
+            "source_type": "fictional_test",
+            "source_url": null,
+            "approval_status": "test_only",
+            "version": "1.0"
+        },
+        {
+            "document_id": "NWC-TEST-001",
+            "provider": "NWC",
+            "filename": "sample_nwc_water.txt",
+            "title": "Fictional Water Conservation Test",
+            "category": "water_conservation",
+            "source_type": "fictional_test",
+            "source_url": null,
+            "approval_status": "test_only",
+            "version": "1.0"
+        },
+        {
+            "document_id": "FLOW-TEST-001",
+            "provider": "FLOW",
+            "filename": "sample_flow_service.txt",
+            "title": "Fictional Broadband Service Test",
+            "category": "service_support",
+            "source_type": "fictional_test",
+            "source_url": null,
+            "approval_status": "test_only",
+            "version": "1.0"
+        },
+        {
+            "document_id": "DIGICEL-TEST-001",
+            "provider": "DIGICEL",
+            "filename": "sample_digicel_service.txt",
+            "title": "Fictional Mobile Network Service Test",
+            "category": "service_support",
+            "source_type": "fictional_test",
+            "source_url": null,
+            "approval_status": "test_only",
+            "version": "1.0"
+        }
+    ]
 }
