@@ -1,4 +1,7 @@
+import os
+
 import streamlit as st
+from config import MODES
 from screens.jps import show_jps
 from screens.digicel import show_digicel
 from screens.flow import show_flow
@@ -16,6 +19,11 @@ st.set_page_config(
 )
 
 selected_provider = st.query_params.get("provider")
+mode = os.environ.get("EIDO_MODE", "production").strip().lower()
+
+if mode not in MODES:
+    st.error("Set EIDO_MODE to production or demo and restart Eido.")
+    st.stop()
 
 
 def select_provider():
@@ -332,22 +340,25 @@ def show_welcome_screen():
 
 if selected_provider == "JPS":
     select_provider()
-    show_jps()
+    show_jps(mode=mode)
     
 elif selected_provider == "Digicel":
     select_provider()
-    show_digicel()
+    show_digicel(mode=mode)
     
 elif selected_provider == "Flow":
     select_provider()
-    show_flow()
+    show_flow(mode=mode)
     
 elif selected_provider == "NWC":
     select_provider()
-    show_nwc()
+    show_nwc(mode=mode)
     
 else:
     apply_theme()
+
+    if mode == "demo":
+        show_prototype_notice()
     
     col1, col2, col3 = st.columns([1, 2, 1])
 

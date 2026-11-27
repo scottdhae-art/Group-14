@@ -1,10 +1,41 @@
 import streamlit as st
 from components.chat_interface import show_chat_interface
+from modules.bill_calculator import MAX_DEMO_USAGE_KWH, SampleBill
 from components.theme import apply_divider
 from components.theme import show_footer
 
 
-def show_jps():
+def show_sample_bill():
+    with st.expander("Fictional JPS sample bill"):
+        st.caption("Demonstration data. Rates and charges are fictional and for classroom use only.")
+        try:
+            sample = SampleBill.load()
+        except (OSError, ValueError, KeyError, TypeError):
+            st.error("The fictional sample bill could not be loaded.")
+            return
+
+        usage = st.number_input(
+            "Sample electricity usage (kWh)",
+            min_value=0.0,
+            max_value=float(MAX_DEMO_USAGE_KWH),
+            value=float(sample.usage_kwh),
+            step=1.0,
+            format="%.2f",
+            key="jps_sample_usage",
+        )
+        try:
+            bill = sample.calculate(usage)
+        except ValueError as error:
+            st.error(str(error))
+            return
+        st.write(f"Energy charge at JMD {sample.energy_rate:.2f}/kWh · JMD {bill.energy_charge:,.2f}")
+        st.write(f"Fixed charge · JMD {bill.fixed_charge:,.2f}")
+        st.write(f"Subtotal · JMD {bill.subtotal:,.2f}")
+        st.write(f"Sample tax ({sample.tax_rate:.0%}) · JMD {bill.tax:,.2f}")
+        st.metric("Fictional total", f"JMD {bill.total:,.2f}")
+
+
+def show_jps(*, mode="production"):
 
     st.markdown(
         """
@@ -184,7 +215,9 @@ def show_jps():
         )
 
     # CHATBOT
-    show_chat_interface("JPS")
+    if mode == "demo":
+        show_sample_bill()
+    show_chat_interface("JPS", mode=mode)
     
     # DIVIDER
     apply_divider()
