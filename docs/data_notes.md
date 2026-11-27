@@ -4,8 +4,8 @@ The registry is `data/document_registry.json`. The existing loader validates eac
 
 | Runtime mode | Eligible data |
 | --- | --- |
-| `production` | Registered documents marked `approved` with a non-fictional source type. The current registry yields an empty index. |
-| `demo` | Registered documents marked `test_only` with source type `fictional_test`. Each provider currently has one fictional passage. |
+| `production` | Registered documents marked `approved` with source type `official_public_document`. The current registry yields an empty index. |
+| `demo` | Registered documents marked `test_only` with source type `fictional_test` or `fictional_demo`. Each provider currently has one fictional test passage. |
 
 `EIDO_MODE` selects a mode for the server process. Users can switch provider routes in that process. Chat history is stored in Streamlit session state under separate provider and mode keys and can be cleared from the chat. The backend uses local files and has no customer account connection, external model or chat-history store. The existing branding images on the Streamlit pages can load from external image hosts in the browser.
 

@@ -10,6 +10,7 @@ from modules.vector_retrieval import ProviderIndex
 
 
 MAX_QUESTION_LENGTH = 1200
+DEMO_SOURCE_TYPES = frozenset({"fictional_test", "fictional_demo"})
 
 
 class EidoBackend:
@@ -25,11 +26,11 @@ class EidoBackend:
 
         eligible = []
         for passage in passages:
-            fictional = passage.get("source_type") == "fictional_test"
+            source_type = passage.get("source_type")
             status = passage.get("approval_status")
-            if mode == "demo" and fictional and status == "test_only":
+            if mode == "demo" and source_type in DEMO_SOURCE_TYPES and status == "test_only":
                 eligible.append(passage)
-            elif mode == "production" and not fictional and status == "approved":
+            elif mode == "production" and source_type == "official_public_document" and status == "approved":
                 eligible.append(passage)
 
         self._mode = mode
