@@ -61,6 +61,14 @@ class TestBackend(unittest.TestCase):
         self.assertFalse(demo.answer("Read the meter", "JPS")["found"])
         self.assertTrue(demo.answer("Check electricity usage", "JPS")["found"])
 
+    def test_fictional_demo_and_unknown_source_types_are_ineligible_for_production(self):
+        fictional = registered_passage("Read meter digits.", source_type="fictional_demo")
+        unknown = registered_passage("Read meter digits.", source_type=None)
+        backend = EidoBackend([fictional, unknown], threshold=0)
+        self.assertEqual(backend.answer("Read meter digits", "JPS")["reason"], "empty_knowledge_base")
+        demo = EidoBackend([{**fictional, "approval_status": "test_only"}], mode="demo", threshold=0)
+        self.assertTrue(demo.answer("Read meter digits", "JPS")["found"])
+
     def test_refusal_reasons_and_no_sources(self):
         cases = (
             ("How do I configure a router?", "JPS", "no_relevance"),
