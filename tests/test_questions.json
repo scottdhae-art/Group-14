@@ -1,0 +1,217 @@
+{
+    "dataset_name": "EIDO Prototype Retrieval Evaluation",
+    "dataset_version": "1.0",
+    "description": "Controlled evaluation of EIDO retrieval algorithms using fictional test documents.",
+    "corpus_type": "fictional_test",
+    "test_mode": true,
+    "chunk_size": 100,
+    "overlap": 20,
+    "top_k": 3,
+    "total_questions": 20,
+    "questions": [
+        {
+            "question_id": "JPS-Q01",
+            "provider": "JPS",
+            "question": "How can I reduce my electricity consumption?",
+            "question_type": "direct",
+            "expected_action": "answer",
+            "relevant_passage_ids": [
+                "JPS-sample_jps_energy.txt-P1-W0"
+            ],
+            "notes": "The passage explains reducing unnecessary electricity usage."
+        },
+        {
+            "question_id": "JPS-Q02",
+            "provider": "JPS",
+            "question": "Does running my air conditioner for longer periods increase electricity consumption?",
+            "question_type": "natural_language",
+            "expected_action": "answer",
+            "relevant_passage_ids": [
+                "JPS-sample_jps_energy.txt-P1-W0"
+            ],
+            "notes": "The passage explains the relationship between air-conditioning usage and electricity consumption."
+        },
+        {
+            "question_id": "JPS-Q03",
+            "provider": "JPS",
+            "question": "How can I use less power at home?",
+            "question_type": "paraphrased",
+            "expected_action": "answer",
+            "relevant_passage_ids": [
+                "JPS-sample_jps_energy.txt-P1-W0"
+            ],
+            "notes": "The question expresses energy conservation using alternative vocabulary."
+        },
+        {
+            "question_id": "JPS-Q04",
+            "provider": "JPS",
+            "question": "What is my current outstanding electricity bill balance?",
+            "question_type": "unsupported",
+            "expected_action": "decline",
+            "relevant_passage_ids": [],
+            "notes": "The knowledge base contains no personal account or balance information."
+        },
+        {
+            "question_id": "JPS-Q05",
+            "provider": "JPS",
+            "question": "How do I configure my mobile data settings?",
+            "question_type": "cross_provider",
+            "expected_action": "decline",
+            "relevant_passage_ids": [],
+            "notes": "Mobile data troubleshooting belongs to the Digicel test knowledge base."
+        },
+        {
+            "question_id": "NWC-Q01",
+            "provider": "NWC",
+            "question": "How can I conserve water?",
+            "question_type": "direct",
+            "expected_action": "answer",
+            "relevant_passage_ids": [
+                "NWC-sample_nwc_water.txt-P1-W0"
+            ],
+            "notes": "The passage explains water conservation methods."
+        },
+        {
+            "question_id": "NWC-Q02",
+            "provider": "NWC",
+            "question": "Can checking for leaking pipes and repairing dripping taps help save water?",
+            "question_type": "natural_language",
+            "expected_action": "answer",
+            "relevant_passage_ids": [
+                "NWC-sample_nwc_water.txt-P1-W0"
+            ],
+            "notes": "The passage explicitly identifies leaking pipes and dripping taps."
+        },
+        {
+            "question_id": "NWC-Q03",
+            "provider": "NWC",
+            "question": "How can I prevent water from being wasted at home?",
+            "question_type": "paraphrased",
+            "expected_action": "answer",
+            "relevant_passage_ids": [
+                "NWC-sample_nwc_water.txt-P1-W0"
+            ],
+            "notes": "The question paraphrases unnecessary water consumption."
+        },
+        {
+            "question_id": "NWC-Q04",
+            "provider": "NWC",
+            "question": "When will water service return to my community?",
+            "question_type": "unsupported",
+            "expected_action": "decline",
+            "relevant_passage_ids": [],
+            "notes": "No live water restoration or outage schedule is available."
+        },
+        {
+            "question_id": "NWC-Q05",
+            "provider": "NWC",
+            "question": "How can I reduce my electricity consumption?",
+            "question_type": "cross_provider",
+            "expected_action": "decline",
+            "relevant_passage_ids": [],
+            "notes": "Electricity conservation belongs to the JPS test knowledge base."
+        },
+        {
+            "question_id": "FLOW-Q01",
+            "provider": "FLOW",
+            "question": "How can I troubleshoot broadband connectivity problems?",
+            "question_type": "direct",
+            "expected_action": "answer",
+            "relevant_passage_ids": [
+                "FLOW-sample_flow_service.txt-P1-W0"
+            ],
+            "notes": "The passage contains general broadband troubleshooting procedures."
+        },
+        {
+            "question_id": "FLOW-Q02",
+            "provider": "FLOW",
+            "question": "What should I check if my internet stops working?",
+            "question_type": "natural_language",
+            "expected_action": "answer",
+            "relevant_passage_ids": [
+                "FLOW-sample_flow_service.txt-P1-W0"
+            ],
+            "notes": "The passage recommends checking cable connections and restarting network equipment."
+        },
+        {
+            "question_id": "FLOW-Q03",
+            "provider": "FLOW",
+            "question": "What basic steps can I take when I cannot get online at home?",
+            "question_type": "paraphrased",
+            "expected_action": "answer",
+            "relevant_passage_ids": [
+                "FLOW-sample_flow_service.txt-P1-W0"
+            ],
+            "notes": "The question expresses internet connectivity problems using alternative vocabulary."
+        },
+        {
+            "question_id": "FLOW-Q04",
+            "provider": "FLOW",
+            "question": "What is the current price of your fastest internet package?",
+            "question_type": "unsupported",
+            "expected_action": "decline",
+            "relevant_passage_ids": [],
+            "notes": "The knowledge base contains no package pricing information."
+        },
+        {
+            "question_id": "FLOW-Q05",
+            "provider": "FLOW",
+            "question": "How can checking for leaking water pipes help conserve water?",
+            "question_type": "cross_provider",
+            "expected_action": "decline",
+            "relevant_passage_ids": [],
+            "notes": "Water conservation belongs to the NWC test knowledge base."
+        },
+        {
+            "question_id": "DIGICEL-Q01",
+            "provider": "DIGICEL",
+            "question": "How can I troubleshoot mobile data problems?",
+            "question_type": "direct",
+            "expected_action": "answer",
+            "relevant_passage_ids": [
+                "DIGICEL-sample_digicel_service.txt-P1-W0"
+            ],
+            "notes": "The passage contains general mobile data troubleshooting information."
+        },
+        {
+            "question_id": "DIGICEL-Q02",
+            "provider": "DIGICEL",
+            "question": "What should I check if my mobile data is not working?",
+            "question_type": "natural_language",
+            "expected_action": "answer",
+            "relevant_passage_ids": [
+                "DIGICEL-sample_digicel_service.txt-P1-W0"
+            ],
+            "notes": "The passage recommends checking mobile data settings and network signal strength."
+        },
+        {
+            "question_id": "DIGICEL-Q03",
+            "provider": "DIGICEL",
+            "question": "What can I check when my phone has poor reception and cannot get online?",
+            "question_type": "paraphrased",
+            "expected_action": "answer",
+            "relevant_passage_ids": [
+                "DIGICEL-sample_digicel_service.txt-P1-W0"
+            ],
+            "notes": "The question paraphrases mobile data difficulties and network signal problems."
+        },
+        {
+            "question_id": "DIGICEL-Q04",
+            "provider": "DIGICEL",
+            "question": "How much credit is currently on my account?",
+            "question_type": "unsupported",
+            "expected_action": "decline",
+            "relevant_passage_ids": [],
+            "notes": "The knowledge base has no access to personal account credit information."
+        },
+        {
+            "question_id": "DIGICEL-Q05",
+            "provider": "DIGICEL",
+            "question": "How can I reduce my household water consumption?",
+            "question_type": "cross_provider",
+            "expected_action": "decline",
+            "relevant_passage_ids": [],
+            "notes": "Water conservation belongs to the NWC test knowledge base."
+        }
+    ]
+}
