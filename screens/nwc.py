@@ -1,4 +1,7 @@
 import streamlit as st
+import base64
+
+from pathlib import Path
 from components.chat_interface import show_chat_interface
 from components.theme import apply_divider
 from components.theme import show_footer
@@ -125,10 +128,31 @@ def show_nwc():
     )
 
 
-    st.image(
-            "https://jis.gov.jm/media/nwc-logo.jpg?utm_source=chatgpt.com",
-            width=200
-        )
+
+    nwc_path = Path(__file__).parent.parent / "assets" / "nwc_logo.png"
+
+    with open(nwc_path, "rb") as file:
+        nwc_logo = base64.b64encode(file.read()).decode("utf-8")
+
+
+    st.html(f"""
+    <div style="
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20px;
+    ">
+        <img
+            src="data:image/png;base64,{nwc_logo}"
+            alt="NWC Logo"
+            style="
+                width: 250px;
+                height: auto;
+                object-fit: contain;
+            "
+        >
+    </div>
+    """)
 
     # WELCOME SECTION
     st.markdown(

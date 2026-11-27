@@ -1,4 +1,7 @@
 import streamlit as st
+import base64
+
+from pathlib import Path
 from components.chat_interface import show_chat_interface
 from components.theme import apply_divider
 from components.theme import show_footer
@@ -125,10 +128,31 @@ def show_flow():
     )
 
 
-    st.image(
-            "https://cdn.bitrefill.com/primg/w360h216/flow-jamaica.webp",
-            width=250
-        )
+    # LOAD TRANSPARENT FLOW LOGO
+    flow_path = Path(__file__).parent.parent / "assets" / "flow_logo.svg"
+
+    with open(flow_path, "rb") as file:
+        flow_logo = base64.b64encode(file.read()).decode("utf-8")
+
+    # DISPLAY FLOW LOGO
+    st.html(f"""
+    <div style="
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20px;
+    ">
+        <img
+            src="data:image/svg+xml;base64,{flow_logo}"
+            alt="Flow Logo"
+            style="
+                width: 250px;
+                height: auto;
+                object-fit: contain;
+            "
+        >
+    </div>
+    """)
 
     # WELCOME SECTION
     st.markdown(
