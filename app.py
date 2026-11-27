@@ -1,4 +1,7 @@
+import os
+
 import streamlit as st
+from config import MODES
 import base64
 
 from config import MODES
@@ -22,6 +25,11 @@ st.set_page_config(
 
 
 selected_provider = st.query_params.get("provider")
+mode = os.environ.get("EIDO_MODE", "production").strip().lower()
+
+if mode not in MODES:
+    st.error("Set EIDO_MODE to production or demo and restart Eido.")
+    st.stop()
 mode = os.environ.get("EIDO_MODE", "production").strip().lower()
 
 if mode not in MODES:
@@ -579,24 +587,34 @@ def show_welcome_screen():
 if selected_provider == "JPS":
 
     select_provider()
-    show_jps(mode=mode)
+    show_jps(mode=modemode=mode)
 
 elif selected_provider == "Digicel":
 
     select_provider()
-    show_digicel(mode=mode)
+    show_digicel(mode=modemode=mode)
 
 elif selected_provider == "Flow":
 
     select_provider()
-    show_flow(mode=mode)
+    show_flow(mode=modemode=mode)
 
 elif selected_provider == "NWC":
 
     select_provider()
-    show_nwc(mode=mode)
+    show_nwc(mode=modemode=mode)
 
 else:
+    apply_theme()
+
+    if mode == "demo":
+        show_prototype_notice()
+    
+    col1, col2, col3 = st.columns([1, 2, 1])
+
+    with col2:
+            st.image("assets/eido_logo.png", width=100)
+    
     show_welcome_screen()
     
     if mode == "demo":

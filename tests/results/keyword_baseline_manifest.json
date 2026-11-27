@@ -1,0 +1,82 @@
+{
+    "project": "EIDO",
+    "algorithm": "keyword_baseline",
+    "manifest_version": "1.0",
+    "created_at": "2026-11-26T20:18:16.185254+00:00",
+    "hash_algorithm": "SHA-256",
+    "python_version": "3.13.15",
+    "operating_system": "Windows",
+    "total_files": 14,
+    "files": [
+        {
+            "path": "tests/results/keyword_baseline_results.csv",
+            "size_bytes": 6210,
+            "sha256": "455264ae7b4e5a4b661ea5f498329d5053a30244addd05b222f71a12a7d57480"
+        },
+        {
+            "path": "tests/results/keyword_baseline_summary.csv",
+            "size_bytes": 697,
+            "sha256": "72d48d3dc052154d28c61d0de28132ca6defbf55174c700c736a6d6389e35701"
+        },
+        {
+            "path": "tests/test_questions.json",
+            "size_bytes": 9196,
+            "sha256": "acc075c34a010c4f96ca9904f46257aaa9079955c858ef267eb52244dbd1a9c7"
+        },
+        {
+            "path": "data/document_registry.json",
+            "size_bytes": 1681,
+            "sha256": "9a9cd56ed4658b8b3e9d33fd64a16a3f769656b19a5fd417c0efa955510f8968"
+        },
+        {
+            "path": "data/knowledge_base/jps/sample_jps_energy.txt",
+            "size_bytes": 301,
+            "sha256": "f380abf4385f13c3e0f9ad43c85f052bd984d7cbb609507ef8c956899c393d17"
+        },
+        {
+            "path": "data/knowledge_base/nwc/sample_nwc_water.txt",
+            "size_bytes": 284,
+            "sha256": "04ed1ca6769b679eee1669e5e0140752dd64bd7cf0ae1d9ebab319af5772d179"
+        },
+        {
+            "path": "data/knowledge_base/flow/sample_flow_service.txt",
+            "size_bytes": 282,
+            "sha256": "3374aa4307cb7e178cc42cc480486a000eeb6e0fbae3618adc2200baf5ebf296"
+        },
+        {
+            "path": "data/knowledge_base/digicel/sample_digicel_service.txt",
+            "size_bytes": 292,
+            "sha256": "8cebb7073c94aa6efcf0b07d4d50b571083aa66a10e0f0db8af7fd0f41277b89"
+        },
+        {
+            "path": "modules/document_loader.py",
+            "size_bytes": 11868,
+            "sha256": "1f781ff2fa4212582bfe7b9d6b32b42647d3b3da3694cf74586d6f5280879fff"
+        },
+        {
+            "path": "modules/retrieval.py",
+            "size_bytes": 5338,
+            "sha256": "062b03c5de82ad0b908b47a33e2270405463494525e042bee233b579b03488c4"
+        },
+        {
+            "path": "modules/evaluation.py",
+            "size_bytes": 4234,
+            "sha256": "b436c726f7cd522f67f9023226886c45305478eb09646b470c5d7d9b92547d27"
+        },
+        {
+            "path": "modules/evaluation_runner.py",
+            "size_bytes": 12347,
+            "sha256": "84b0c70a5f9412f3ab9ac9afe57790b4dc561a1f17afb834ec4f8781ede36364"
+        },
+        {
+            "path": "modules/evaluation_export.py",
+            "size_bytes": 8245,
+            "sha256": "dbdcdbbc421dc71f51e32c0797e636c25f34231d95ba9d7b0cace71deaea29ed"
+        },
+        {
+            "path": "requirements.txt",
+            "size_bytes": 39,
+            "sha256": "76f0ae7bd458185619a9bdca8bc1bc3efd9cac563dd11a39e03b2e1458305de0"
+        }
+    ]
+}

@@ -8,7 +8,7 @@ from components.theme import show_footer
 
 
 
-def show_nwc():
+def show_nwc(*, mode="production"):
 
     st.markdown(
         """
@@ -216,7 +216,7 @@ def show_nwc():
         )
 
     # CHATBOT
-    show_chat_interface("NWC")
+    show_chat_interface("NWC", mode=mode)
     
     # DIVIDER
     apply_divider()

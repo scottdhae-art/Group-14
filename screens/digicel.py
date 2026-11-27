@@ -5,7 +5,7 @@ from components.theme import show_footer
 
 
 
-def show_digicel():
+def show_digicel(*, mode="production"):
 
     st.markdown(
         """
@@ -189,7 +189,7 @@ def show_digicel():
         )
 
     # CHATBOT
-    show_chat_interface("Digicel")
+    show_chat_interface("Digicel", mode=mode)
     
     # DIVIDER
     apply_divider()
