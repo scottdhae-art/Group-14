@@ -5,7 +5,7 @@ from components.theme import show_footer
 
 
 
-def show_flow():
+def show_flow(*, mode="production"):
 
     st.markdown(
         """
@@ -192,7 +192,7 @@ def show_flow():
         )
 
     # CHATBOT
-    show_chat_interface("Flow")
+    show_chat_interface("Flow", mode=mode)
     
     # DIVIDER
     apply_divider()

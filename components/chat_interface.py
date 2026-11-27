@@ -1,8 +1,13 @@
+import re
 
 import streamlit as st
+from modules.backend import MAX_QUESTION_LENGTH, answer_question
 
 
-def show_chat_interface(provider):
+MARKDOWN_PUNCTUATION = re.compile(r"([\\`*_{}\[\]()#+\-.!|>~<])")
+
+
+def show_chat_interface(provider, *, mode="production"):
 
     # CHATBOT STYLING
     st.markdown(
@@ -161,10 +166,14 @@ def show_chat_interface(provider):
             unsafe_allow_html=True
         )
 
-        # INITIALIZE CHAT HISTORY
-        if f"{provider}_messages" not in st.session_state:
+        if mode == "demo":
+            st.caption("Demonstration mode · Fictional source material")
 
-            st.session_state[f"{provider}_messages"] = [
+        # INITIALIZE CHAT HISTORY
+        history_key = f"{provider}_{mode}_messages"
+        messages = st.session_state.setdefault(
+            history_key,
+            [
                 {
                     "role": "assistant",
                     "content": (
@@ -173,61 +182,52 @@ def show_chat_interface(provider):
                     )
                 }
             ]
+        )
 
         # CLEAR CONVERSATION
-        if st.session_state[f"{provider}_messages"]:
-
+        if messages:
             if st.button(
                 "Clear conversation",
                 key=f"{provider}_clear"
             ):
-                st.session_state[f"{provider}_messages"] = []
+                messages.clear()
                 st.rerun()
 
         # DISPLAY CHAT HISTORY
-        for message in st.session_state[f"{provider}_messages"]:
+        for message in messages:
 
             with st.chat_message(
                 message["role"],
                 avatar="🤖" if message["role"] == "assistant" else "👤"
             ):
-                st.write(message["content"])
+                st.markdown(MARKDOWN_PUNCTUATION.sub(r"\\\1", message["content"]))
+                if message.get("sources"):
+                    with st.expander("Sources"):
+                        for source in message["sources"]:
+                            title = source["title"] or source["filename"]
+                            st.text(
+                                f"{title}\n{source['filename']} · page {source['page']}\n"
+                                f"{source['passage_id']}"
+                            )
+                            if source["source_url"]:
+                                st.text(source["source_url"])
 
         # CHAT INPUT
         question = st.chat_input(
             "Ask Eido a question...",
-            key=f"{provider}_chat_input"
+            key=f"{provider}_chat_input",
+            max_chars=MAX_QUESTION_LENGTH,
         )
 
         if question and question.strip():
-
-            # SAVE USER MESSAGE
-            st.session_state[f"{provider}_messages"].append(
-                {
-                    "role": "user",
-                    "content": question
-                }
-            )
-
-            # TEMPORARY ASSISTANT RESPONSE
-            response = {
-                "answer": (
-                    "Thanks for your question! I'm getting ready "
-                    "to help you. 💙"
-                ),
-                "sources": [],
-                "found": True
-            }
-
-            # SAVE ASSISTANT RESPONSE
-            st.session_state[f"{provider}_messages"].append(
+            response = answer_question(question, provider, mode=mode)
+            messages.extend([
+                {"role": "user", "content": question},
                 {
                     "role": "assistant",
                     "content": response["answer"],
                     "sources": response["sources"],
-                    "found": response["found"]
-                }
-            )
-
+                },
+            ])
             st.rerun()
 
