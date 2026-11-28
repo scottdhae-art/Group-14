@@ -15,6 +15,9 @@
 - `data/knowledge_base/jps/contact_customer_service.txt` — [JPS FAQ, question 14](https://www.jpsco.com/faq/)
 
 
+- `data/knowledge_base/jps/reconnection_after_payment.txt` — [JPS FAQ](https://www.jpsco.com/faq/) and [JPS Customer Centre for Residents](https://www.jpsco.com/jps-home/for-you-home-customer-centre/)
+
+
 #DIGICEL 
 
 - `data/knowledge_base/digicel/contact_customer_care.txt` — [Digicel Jamaica Customer Complaints Policy](https://www.datocms-assets.com/170482/1770878147-digicel-jamaica-customer-complaints-policy-december-31-2025.pdf)
@@ -60,5 +63,29 @@
 - `data/knowledge_base/flow/home_and_road_internet.txt` — [Flow Jamaica Internet + Mobile Plans](https://discoverflow.co/jamaica/internet-bundles) and [Ya’ad & Road Terms and Conditions](https://discoverflow.co/jamaica/terms-and-conditions/yaad-road-terms-conditions)
 
 
+- `data/knowledge_base/flow/transfer_home_internet.txt` — [Flow Jamaica Support](https://discoverflow.co/jamaica/support/overview)
+
 #NWC
 
+- `data/knowledge_base/nwc/contact_customer_care.txt` — [NWC Jamaica Contact Page](https://nwcjamaica.com/contact.php)
+
+
+- `data/knowledge_base/nwc/view_bill_online.txt` — [NWC Jamaica Online Services](https://pay.nwcjamaica.com/online_services.php)
+
+
+- `data/knowledge_base/nwc/pay_bill_online.txt` — [NWC Jamaica Online Services](https://pay.nwcjamaica.com/online_services.php)
+
+
+- `data/knowledge_base/nwc/report_water_leak.txt` — [NWC Jamaica Report a Leak](https://pay.nwcjamaica.com/report_leak.php)
+
+
+- `data/knowledge_base/nwc/check_water_disruption.txt` — [NWC Jamaica Advisories](https://nwcjamaica.com/advisories.php) and [NWC Jamaica Contact Page](https://nwcjamaica.com/contact.php)
+
+
+- `data/knowledge_base/nwc/apply_for_water_connection.txt` — [NWC Jamaica Online Services](https://pay.nwcjamaica.com/online_services.php) and [NWC New Supply Application](https://oline.nwcjamaica.com/newsupply/apply.php)
+
+
+- `data/knowledge_base/nwc/question_high_water_bill.txt` — [NWC Jamaica Contact Page](https://nwcjamaica.com/contact.php) and [NWC Guaranteed Standards of Service](https://www.nwcjamaica.com/uploads/document/GSSCForm.pdf)
+
+
+.,nfa

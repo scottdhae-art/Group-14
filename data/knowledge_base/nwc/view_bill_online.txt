@@ -1,0 +1,24 @@
+Viewing an NWC Water Bill Online
+
+How can I view my NWC water bill online?
+
+Use the Customer Web Access portal to view your bill. If you just
+want to check how much you owe, use Bill Query Online.
+
+Steps
+
+1. Open https://pay.nwcjamaica.com/online_services.php.
+2. Under My Account, select Log in to CWA.
+3. Sign in to Customer Web Access and look for your water bill.
+4. To check your balance instead, go back to Online Services.
+   Under Billing, select Check my bill.
+5. Enter your customer code and premises code from a previous
+   NWC bill, then follow the prompts to check your balance.
+
+What if I don’t know my customer code or premises code?
+Check a previous NWC bill. If you don’t have one handy, call
+NWC Customer Care at 888-225-5692 for help.
+
+Can I get my bill by email?
+Yes. On the Online Services page, go to Billing and select
+Register for e-bills.
