@@ -587,35 +587,26 @@ def show_welcome_screen():
 if selected_provider == "JPS":
 
     select_provider()
-    show_jps(mode=modemode=mode)
+    show_jps(mode=mode)
 
 elif selected_provider == "Digicel":
 
     select_provider()
-    show_digicel(mode=modemode=mode)
+    show_digicel(mode=mode)
 
 elif selected_provider == "Flow":
 
     select_provider()
-    show_flow(mode=modemode=mode)
+    show_flow(mode=mode)
 
 elif selected_provider == "NWC":
 
     select_provider()
-    show_nwc(mode=modemode=mode)
+    show_nwc(mode=mode)
 
 else:
-    apply_theme()
-
-    if mode == "demo":
-        show_prototype_notice()
-    
-    col1, col2, col3 = st.columns([1, 2, 1])
-
-    with col2:
-            st.image("assets/eido_logo.png", width=100)
-    
     show_welcome_screen()
-    
+
     if mode == "demo":
         show_prototype_notice()
+
