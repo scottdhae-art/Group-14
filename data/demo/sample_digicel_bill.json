@@ -1,0 +1,22 @@
+
+{
+    "bill_type": "Mobile Services Bill",
+    "customer_name": "John Brown",
+    "account_number": "DIG-DEMO-001",
+    "utility_provider": "Digicel Jamaica",
+    "phone_number": "8761234567",
+    "billing_period": "November 1 - November 30, 2026",
+    "bill_date": "December 1, 2026",
+    "due_date": "December 15, 2026",
+    "data_usage": "15 GB",
+    "charges": {
+        "call_charges": 500.00,
+        "data_charges": 1200.00,
+        "plan_charges": 2500.00
+    },
+    "subtotal": 4200.00,
+    "tax_amount": 0.00,
+    "total_amount_due": 4200.00,
+    "currency": "JMD",
+    "demo_notice": "Fictional sample bill for testing only. Not an official Digicel invoice."
+}

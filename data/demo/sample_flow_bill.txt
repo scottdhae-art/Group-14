@@ -1,0 +1,47 @@
+
+FLOW JAMAICA
+TAX INVOICE
+DEMONSTRATION COPY - NOT AN OFFICIAL CUSTOMER BILL
+
+Customer Name: SAMPLE CUSTOMER
+For Service At: 10 DEMONSTRATION ROAD, KINGSTON, JAMAICA
+
+Account Number: 87654321
+Invoice Number: FLOW-DEMO-001
+Account Type: RESIDENTIAL
+
+Invoice Date: 13 November 2026
+Due Date: 10 December 2026
+Billing Period: 13 October 2026 - 12 November 2026
+
+STATEMENT SUMMARY
+
+Previous Balance: JA$ 1,200.00
+Less: Total Payments: JA$ 1,000.00
+Adjustment: JA$ 0.00
+Late Charges: JA$ 0.00
+
+CURRENT SERVICE CHARGES: JA$ 3,200.00
+GCT: JA$ 480.00
+
+TOTAL CURRENT CHARGES: JA$ 3,680.00
+
+TOTAL AMOUNT DUE: JA$ 3,880.00
+
+CURRENT SERVICE CHARGES
+
+Period: 13 October 2026 - 12 November 2026
+
+Do It Bundle: JA$ 3,050.00
+Modem Rental Charge: JA$ 150.00
+
+Total Service Charges: JA$ 3,200.00
+
+IMPORTANT NOTICE
+
+This is a fictional demonstration b    ill created for testing
+the EIDO AI Customer Assistant.
+
+All customer details, account numbers and monetary amounts
+are fictional. The tax amount is illustrative and does not
+represent a verified Flow tax calculation.

@@ -1,0 +1,65 @@
+
+NWC BILL FIELD REFERENCE
+TEST TEMPLATE - NOT AN OFFICIAL CUSTOMER BILL
+
+Reference: National Water Commission (NWC)
+Document purpose: Testing EIDO bill field recognition.
+
+CUSTOMER AND PREMISES INFORMATION
+
+Service Name/Address:
+Customer Number:
+Premises Number:
+
+BILL INFORMATION
+
+Bill Date:
+Due Date:
+Rate:
+Status:
+
+ACCOUNT SUMMARY
+
+Balance Brought Forward:
+Payment:
+Overdue Amount:
+Current Charges:
+TOTAL AMOUNT DUE:
+
+METER INFORMATION
+
+Meter Serial Number:
+Deposit:
+Billing Cycle:
+No. of Days:
+From:
+To:
+Meter Type:
+Reading Type:
+Current Reading:
+Previous Reading:
+Current Consumption:
+
+CURRENT CHARGES
+
+Water Charge:
+Sewerage Charge:
+Service Charge:
+
+BILL ADJUSTMENTS
+
+PAM:
+X Factor:
+K Factor:
+
+OTHER INFORMATION
+
+Miscellaneous Charges:
+Adjustments:
+
+END OF TEST TEMPLATE
+
+IMPORTANT:
+This file is a field-reference template only.
+It contains no customer account information or bill amounts.
+It must not be treated as an actual NWC bill.
