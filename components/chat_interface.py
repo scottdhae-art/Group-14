@@ -1,13 +1,16 @@
 import re
 
 import streamlit as st
-from modules.backend import MAX_QUESTION_LENGTH, answer_question
+from modules.backend import MAX_QUESTION_LENGTH, answer_utility_question
+from modules.response_handler import SENSITIVE_PROMPT
+from modules.support_routing import SUGGESTIONS
 
 
 MARKDOWN_PUNCTUATION = re.compile(r"([\\`*_{}\[\]()#+\-.!|>~<])")
 
 
 def show_chat_interface(provider, *, mode="production"):
+    name = provider or "Utility"
 
     # CHATBOT STYLING
     st.markdown(
@@ -149,14 +152,14 @@ def show_chat_interface(provider, *, mode="production"):
         unsafe_allow_html=True
     )
 
-    # FLOATING CHAT ICON
-    with st.popover("💬", help="Chat with Eido"):
+    panel = st.popover("💬", help="Chat with Eido") if provider else st.container(border=True)
+    with panel:
 
         # CHAT HEADING
         st.markdown(
             f"""
             <div class="chat-heading">
-                Eido | {provider} Assistant
+                Eido | {name} Assistant
             </div>
 
             <div class="chat-description">
@@ -170,14 +173,14 @@ def show_chat_interface(provider, *, mode="production"):
             st.caption("Demonstration mode · Fictional source material")
 
         # INITIALIZE CHAT HISTORY
-        history_key = f"{provider}_{mode}_messages"
+        history_key = f"{name}_{mode}_messages"
         messages = st.session_state.setdefault(
             history_key,
             [
                 {
                     "role": "assistant",
                     "content": (
-                        f"Hello! I'm Eido 💙, your {provider} "
+                        f"Hello! I'm Eido 💙, your {name} "
                         "support assistant. How can I help you today? 💙"
                     )
                 }
@@ -188,7 +191,7 @@ def show_chat_interface(provider, *, mode="production"):
         if messages:
             if st.button(
                 "Clear conversation",
-                key=f"{provider}_clear"
+                key=f"{name}_clear"
             ):
                 messages.clear()
                 st.rerun()
@@ -201,32 +204,64 @@ def show_chat_interface(provider, *, mode="production"):
                 avatar="🤖" if message["role"] == "assistant" else "👤"
             ):
                 st.markdown(MARKDOWN_PUNCTUATION.sub(r"\\\1", message["content"]))
+                engine_labels = {
+                    "tfidf": "Retrieval-only assistance",
+                    "qwen": "Local Qwen assistance",
+                    "hybrid": "Hybrid AI assistance",
+                    "hybrid_retrieval": "Hybrid retrieval assistance",
+                    "mixed": "Local AI and retrieval assistance",
+                }
+                if label := engine_labels.get(message.get("engine")):
+                    st.caption(label)
                 if message.get("sources"):
                     with st.expander("Sources"):
                         for source in message["sources"]:
                             title = source["title"] or source["filename"]
+                            location = f"{source['filename']} · page {source['page']}"
+                            if source.get("content_kind") == "prepared_summary":
+                                location = f"Project-prepared summary · {source['source_section']}"
                             st.text(
-                                f"{title}\n{source['filename']} · page {source['page']}\n"
+                                f"{title}\n{location}\n"
                                 f"{source['passage_id']}"
                             )
                             if source["source_url"]:
-                                st.text(source["source_url"])
+                                st.markdown(f"[Open source]({source['source_url']})")
+                for referral in message.get("referrals", ()):
+                    st.markdown(f"[{referral['label']}]({referral['url']})")
 
-        # CHAT INPUT
+        suggested_provider = provider.upper() if provider else st.selectbox(
+            "Utility for suggested questions", list(SUGGESTIONS), key="eido_home_suggestion_provider",
+        )
+        suggested = dict(SUGGESTIONS[suggested_provider])
+        selected = st.selectbox(
+            "Suggested utility questions", ["Choose a topic", *suggested], key=f"{name}_suggestion",
+        )
+        use_suggestion = st.button("Ask suggested question", key=f"{name}_ask_suggestion", disabled=selected not in suggested)
+        keyword = mode == "demo" and st.checkbox(
+            "Keyword fallback · partial demonstration", key=f"{name}_keyword_fallback",
+        )
         question = st.chat_input(
             "Ask Eido a question...",
-            key=f"{provider}_chat_input",
+            key=f"{name}_chat_input",
             max_chars=MAX_QUESTION_LENGTH,
         )
-
+        if use_suggestion:
+            question = suggested[selected]
         if question and question.strip():
-            response = answer_question(question, provider, mode=mode)
+            response = answer_utility_question(question, provider, mode=mode, keyword=keyword, fallback_keyword=True)
+            shown_question = (
+                "[Private account question omitted]"
+                if SENSITIVE_PROMPT.search(question) or response["reason"] in {"account_specific", "urgent_safety", "human_support"}
+                else question
+            )
             messages.extend([
-                {"role": "user", "content": question},
+                {"role": "user", "content": shown_question},
                 {
                     "role": "assistant",
                     "content": response["answer"],
                     "sources": response["sources"],
+                    "engine": response.get("engine") if response["sources"] else None,
+                    "referrals": response.get("referrals", []),
                 },
             ])
             st.rerun()

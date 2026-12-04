@@ -1,4 +1,5 @@
 import streamlit as st
+from components.bill_upload import show_bill_upload
 from components.chat_interface import show_chat_interface
 from components.theme import apply_divider
 from components.theme import show_footer
@@ -190,6 +191,7 @@ def show_digicel(*, mode="production"):
 
     # CHATBOT
     show_chat_interface("Digicel", mode=mode)
+    show_bill_upload("Digicel", mode=mode)
     
     # DIVIDER
     apply_divider()

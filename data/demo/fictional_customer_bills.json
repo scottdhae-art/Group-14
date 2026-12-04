@@ -1,0 +1,19 @@
+{
+  "fictional": true,
+  "provider": "JPS",
+  "currency": "JMD",
+  "customer": {
+    "Customer_ID": "TRAINING-1042",
+    "Name": "Fictional Demo Resident",
+    "Address": "TRAINING ONLY - NO POSTAL ADDRESS",
+    "Telephone": "TRAINING ONLY - NO DIALABLE NUMBER"
+  },
+  "bills": [
+    {"Month": "2026-01", "Usage_kWh": "140", "Bill_Amount": "4180.00", "Payment_Status": "Early", "Payment_Due_Date": "2026-02-15", "Simulated_Payment_Date": "2026-02-10"},
+    {"Month": "2026-02", "Usage_kWh": "152", "Bill_Amount": "4510.00", "Payment_Status": "On time", "Payment_Due_Date": "2026-03-15", "Simulated_Payment_Date": "2026-03-15"},
+    {"Month": "2026-03", "Usage_kWh": "160", "Bill_Amount": "4730.00", "Payment_Status": "Late", "Payment_Due_Date": "2026-04-15", "Simulated_Payment_Date": "2026-04-20"},
+    {"Month": "2026-04", "Usage_kWh": "145", "Bill_Amount": "4317.50", "Payment_Status": "Outstanding", "Payment_Due_Date": "2026-05-15", "Simulated_Payment_Date": null},
+    {"Month": "2026-05", "Usage_kWh": "170", "Bill_Amount": "5005.00", "Payment_Status": "Early", "Payment_Due_Date": "2026-06-15", "Simulated_Payment_Date": "2026-06-10"},
+    {"Month": "2026-06", "Usage_kWh": "132", "Bill_Amount": "3960.00", "Payment_Status": "On time", "Payment_Due_Date": "2026-07-15", "Simulated_Payment_Date": "2026-07-15"}
+  ]
+}

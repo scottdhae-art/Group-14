@@ -2,6 +2,7 @@ import streamlit as st
 import base64
 
 from pathlib import Path
+from components.bill_upload import show_bill_upload
 from components.chat_interface import show_chat_interface
 from components.theme import apply_divider
 from components.theme import show_footer
@@ -217,6 +218,7 @@ def show_flow(*, mode="production"):
 
     # CHATBOT
     show_chat_interface("Flow", mode=mode)
+    show_bill_upload("Flow", mode=mode)
     
     # DIVIDER
     apply_divider()

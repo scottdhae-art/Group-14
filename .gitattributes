@@ -1,0 +1,21 @@
+# Preserve the working-tree bytes used by the frozen keyword baseline manifest.
+/tests/results/keyword_baseline_results.csv text eol=crlf
+/tests/results/keyword_baseline_summary.csv text eol=crlf
+/tests/test_questions.json text eol=crlf
+/data/document_registry.json text eol=crlf
+/data/knowledge_base/jps/sample_jps_energy.txt text eol=crlf
+/data/knowledge_base/nwc/sample_nwc_water.txt text eol=crlf
+/data/knowledge_base/flow/sample_flow_service.txt text eol=crlf
+/data/knowledge_base/digicel/sample_digicel_service.txt text eol=crlf
+/modules/document_loader.py text eol=crlf
+/modules/retrieval.py text eol=crlf
+/modules/evaluation.py text eol=crlf
+/modules/evaluation_runner.py text eol=crlf
+/modules/evaluation_export.py text eol=crlf
+/requirements.txt text eol=crlf
+
+# Keep reviewed TXT checksums stable across operating systems.
+/data/pending_knowledge_base/**/*.txt text eol=lf
+/data/production_knowledge_base/**/*.txt text eol=lf
+/tests/retrieval_optimization_holdout.json text eol=lf
+/tests/local_rag_cases.json text eol=lf

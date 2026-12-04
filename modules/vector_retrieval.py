@@ -5,14 +5,24 @@ from modules.tfidf import TfidfVectorizer, cosine_similarity
 
 
 class ProviderIndex:
-    def __init__(self, passages):
+    def __init__(self, passages, *, additional_scopes=(), normalizer=None):
+        additional = {scope: [] for scope in additional_scopes}
+        utility_passages = []
+        for passage in passages:
+            scope = passage.get("provider") if isinstance(passage, dict) else None
+            if isinstance(scope, str) and scope in additional:
+                additional[scope].append(passage)
+            else:
+                utility_passages.append(passage)
         self._indexes = {}
-        for provider in sorted(VALID_PROVIDERS):
-            provider_passages = filter_passages_by_provider(passages, provider)
-            vectorizer = TfidfVectorizer(passage["text"] for passage in provider_passages)
+        self._normalizer = normalizer
+        partitions = {provider: filter_passages_by_provider(utility_passages, provider) for provider in sorted(VALID_PROVIDERS)}
+        for provider, provider_passages in (partitions | additional).items():
+            texts = [normalizer(passage["text"]) if normalizer else passage["text"] for passage in provider_passages]
+            vectorizer = TfidfVectorizer(texts)
             vectors = tuple(
-                (dict(passage), vectorizer.transform(passage["text"]))
-                for passage in provider_passages
+                (dict(passage), vectorizer.transform(text))
+                for passage, text in zip(provider_passages, texts, strict=True)
             )
             self._indexes[provider] = (vectorizer, vectors)
 
@@ -20,13 +30,13 @@ class ProviderIndex:
         if not isinstance(provider, str):
             raise TypeError("Provider must be a string.")
         provider = provider.strip().upper()
-        if provider not in VALID_PROVIDERS:
+        if provider not in self._indexes:
             raise ValueError("Unsupported provider.")
         if type(top_k) is not int or top_k < 1:
             raise ValueError("top_k must be a positive integer.")
 
         vectorizer, vectors = self._indexes[provider]
-        query_vector = vectorizer.transform(question)
+        query_vector = vectorizer.transform(self._normalizer(question) if self._normalizer else question)
         if not any(query_vector):
             return []
 
