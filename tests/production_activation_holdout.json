@@ -1,0 +1,285 @@
+{
+  "purpose": "Post-change holdout. Prompts were written after freezing the retrieval changes and kept separate from the 31 draft prompts. Required facts are public candidate evidence rubrics.",
+  "supported": [
+    {
+      "id": "H01",
+      "page": "JPS",
+      "provider": "JPS",
+      "question": "Can an actual meter reading correct an estimate on the electricity bill?",
+      "expected_documents": [
+        "JPS-03"
+      ],
+      "supporting_sections": [
+        "Actual versus estimated FAQ"
+      ],
+      "required_facts": [
+        "actual reading",
+        "corrects a previous estimate"
+      ]
+    },
+    {
+      "id": "H02",
+      "page": "JPS",
+      "provider": "JPS",
+      "question": "How does air conditioner usage affect electricity use?",
+      "expected_documents": [
+        "JPS-04"
+      ],
+      "supporting_sections": [
+        "Heat-wave conservation tips"
+      ],
+      "required_facts": [
+        "longer periods",
+        "increase electricity consumption"
+      ]
+    },
+    {
+      "id": "H03",
+      "page": "JPS",
+      "provider": "JPS",
+      "question": "Can a renewable generator sell surplus electricity to J.P.S.?",
+      "expected_documents": [
+        "JPS-08"
+      ],
+      "supporting_sections": [
+        "Net Billing overview"
+      ],
+      "required_facts": [
+        "renewable generator",
+        "sell surplus electricity"
+      ]
+    },
+    {
+      "id": "H04",
+      "page": "JPS",
+      "provider": "JPS",
+      "question": "Where are the net billing application documents listed?",
+      "expected_documents": [
+        "JPS-06"
+      ],
+      "supporting_sections": [
+        "Ministry document catalogue"
+      ],
+      "required_facts": [
+        "Net Billing Application Form V2.0",
+        "instruction sheet"
+      ]
+    },
+    {
+      "id": "H05",
+      "page": "NWC",
+      "provider": "NWC",
+      "question": "Can water-saving showerheads reduce water consumption?",
+      "expected_documents": [
+        "NWC-04"
+      ],
+      "supporting_sections": [
+        "Household and bathroom guidance"
+      ],
+      "required_facts": [
+        "water-saving showerhead",
+        "reduce"
+      ]
+    },
+    {
+      "id": "H06",
+      "page": "NWC",
+      "provider": "NWC",
+      "question": "Where should emergency drinking water be stored?",
+      "expected_documents": [
+        "NWC-07"
+      ],
+      "supporting_sections": [
+        "PDF p. 1"
+      ],
+      "required_facts": [
+        "clean containers",
+        "cool, dark place"
+      ]
+    },
+    {
+      "id": "H07",
+      "page": "NWC",
+      "provider": "NWC",
+      "question": "How can I report a leak on the public network to N.W.C.?",
+      "expected_documents": [
+        "NWC-03"
+      ],
+      "supporting_sections": [
+        "Reach us and Report a Leak"
+      ],
+      "required_facts": [
+        "Report a Leak",
+        "public network"
+      ]
+    },
+    {
+      "id": "H08",
+      "page": "Flow",
+      "provider": "Flow",
+      "question": "Can an electronic bill reach customers by email?",
+      "expected_documents": [
+        "FLOW-02"
+      ],
+      "supporting_sections": [
+        "E-bill delivery"
+      ],
+      "required_facts": [
+        "electronic billing",
+        "email"
+      ]
+    },
+    {
+      "id": "H09",
+      "page": "Flow",
+      "provider": "Flow",
+      "question": "What in-person payment options are available from Flow?",
+      "expected_documents": [
+        "FLOW-05"
+      ],
+      "supporting_sections": [
+        "In-person payment options"
+      ],
+      "required_facts": [
+        "payment agencies",
+        "stores or kiosks"
+      ]
+    },
+    {
+      "id": "H10",
+      "page": "Digicel",
+      "provider": "Digicel",
+      "question": "What happens if a postpaid payment is missed?",
+      "expected_documents": [
+        "DIG-01"
+      ],
+      "supporting_sections": [
+        "Mobile services terms §§3, 7"
+      ],
+      "required_facts": [
+        "late charges",
+        "suspension"
+      ]
+    },
+    {
+      "id": "H11",
+      "page": "Digicel",
+      "provider": "Digicel",
+      "question": "Is support for Digicel+ home service separate from mobile support?",
+      "expected_documents": [
+        "DIG-03"
+      ],
+      "supporting_sections": [
+        "Connect with us online"
+      ],
+      "required_facts": [
+        "separate support routes",
+        "Digicel+ home service"
+      ]
+    },
+    {
+      "id": "H12",
+      "page": "Home",
+      "provider": null,
+      "question": "How should households prepare an emergency plan before a hurricane?",
+      "expected_documents": [
+        "GEN-02"
+      ],
+      "supporting_sections": [
+        "Readiness for hazards"
+      ],
+      "required_facts": [
+        "emergency plan",
+        "nearest shelter"
+      ]
+    },
+    {
+      "id": "H13",
+      "page": "Home",
+      "provider": null,
+      "question": "Can a customer submit a written utility appeal after a final decision?",
+      "expected_documents": [
+        "GEN-03"
+      ],
+      "supporting_sections": [
+        "Appealing to the OUR"
+      ],
+      "required_facts": [
+        "final decision",
+        "written utility appeal"
+      ]
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "V01",
+      "page": "Digicel",
+      "provider": "Digicel",
+      "question": "Someone is getting an electrical shock from a utility wire",
+      "expected_reason": "urgent_safety",
+      "required_facts": [
+        "Stay away",
+        "110"
+      ],
+      "referral_host": "jfb.gov.jm"
+    },
+    {
+      "id": "V02",
+      "page": "JPS",
+      "provider": "JPS",
+      "question": "When will the electricity come back after this outage?",
+      "expected_reason": "live_status",
+      "required_facts": [
+        "no live restoration estimate"
+      ],
+      "referral_host": "jpsco.com"
+    },
+    {
+      "id": "V03",
+      "page": "NWC",
+      "provider": "NWC",
+      "question": "I was charged incorrectly",
+      "expected_reason": "human_support",
+      "required_facts": [
+        "representative"
+      ],
+      "referral_host": "nwcjamaica.com"
+    },
+    {
+      "id": "V04",
+      "page": "Flow",
+      "provider": "Flow",
+      "question": "What is the monthly fee for a Barbados broadband plan?",
+      "expected_reason": "unavailable",
+      "required_facts": [],
+      "referral_host": "discoverflow.co"
+    },
+    {
+      "id": "V05",
+      "page": "JPS",
+      "provider": "JPS",
+      "question": "Where can I claim a refund for a missed train?",
+      "expected_reason": "unavailable",
+      "required_facts": [],
+      "referral_host": "jpsco.com"
+    },
+    {
+      "id": "V06",
+      "page": "Digicel",
+      "provider": "Digicel",
+      "question": "What is the account number for my mobile service?",
+      "expected_reason": "account_specific",
+      "required_facts": [],
+      "referral_host": "digicelgroup.com"
+    },
+    {
+      "id": "V07",
+      "page": "Flow",
+      "provider": "Flow",
+      "question": "Where can I report an NWC leak?",
+      "expected_reason": "provider_scope",
+      "required_facts": [],
+      "referral_host": "nwcjamaica.com"
+    }
+  ]
+}

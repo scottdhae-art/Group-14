@@ -1,133 +1,44 @@
+import base64
 import os
+from pathlib import Path
 
 import streamlit as st
-from config import MODES
-import base64
 
 from config import MODES
-from pathlib import Path
 
 from screens.jps import show_jps
 from screens.digicel import show_digicel
 from screens.flow import show_flow
 from screens.nwc import show_nwc
 
+from components.bill_upload import sync_bill_scope
+from components.chat_interface import show_chat_interface
 from components.prototype_notice import show_prototype_notice
+from components.sidebar_navigation import show_sidebar_navigation
 from components.theme import apply_divider, show_footer
 
 
-# PAGE CONFIGURATION
+PROVIDER_SCREENS = {
+    "JPS": show_jps,
+    "NWC": show_nwc,
+    "Flow": show_flow,
+    "Digicel": show_digicel,
+}
+selected_provider = st.query_params.get("provider")
+provider_screen = PROVIDER_SCREENS.get(selected_provider)
+
 st.set_page_config(
     page_title="Eido - Smart Utility Assistant",
     page_icon="💡",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded" if provider_screen else "collapsed",
 )
 
-
-selected_provider = st.query_params.get("provider")
 mode = os.environ.get("EIDO_MODE", "production").strip().lower()
-
+sync_bill_scope(selected_provider if provider_screen else None, mode)
 if mode not in MODES:
     st.error("Set EIDO_MODE to production or demo and restart Eido.")
     st.stop()
-mode = os.environ.get("EIDO_MODE", "production").strip().lower()
-
-if mode not in MODES:
-    st.error("Set EIDO_MODE to production or demo and restart Eido.")
-    st.stop()
-
-
-
-# PROVIDER PAGE NAVIGATION
-
-
-def select_provider():
-
-    if selected_provider in ["JPS", "Digicel", "Flow", "NWC"]:
-    
-
-        st.markdown(
-            """
-            <style>
-
-            .st-key-navigation_menu
-            div[data-testid="stPopover"] > button {
-
-                background-color: transparent !important;
-                color: #FFFFFF !important;
-
-                border: 1px solid #C66BDA !important;
-                border-radius: 8px !important;
-
-                box-shadow: none !important;
-
-                padding: 8px 18px !important;
-
-                width: auto !important;
-                min-width: 90px !important;
-                height: 40px !important;
-
-                font-size: 15px !important;
-            }
-
-            .st-key-navigation_menu
-            div[data-testid="stPopoverBody"] button {
-
-                background-color: #171020 !important;
-                color: #FFFFFF !important;
-
-                border: 1px solid #9E5BC9 !important;
-                border-radius: 8px !important;
-
-                width: 100% !important;
-                min-height: 40px !important;
-
-                box-shadow: none !important;
-            }
-
-            .st-key-navigation_menu
-            div[data-testid="stPopoverBody"] button:hover {
-
-                background-color: #A64BD6 !important;
-                border-color: #FF8AD8 !important;
-                color: #FFFFFF !important;
-            }
-
-            </style>
-            """,
-            unsafe_allow_html=True
-        )
-
-        if "current_page" not in st.session_state:
-            st.session_state.current_page = "Support"
-
-        spacer1, menu_col = st.columns([7, 1])
-
-        with menu_col:
-
-            with st.container(key="navigation_menu"):
-
-                with st.popover("☰"):
-
-                    if st.button(
-                        "Home",
-                        key=f"{selected_provider}_home"
-                    ):
-                        st.query_params.clear()
-                        st.rerun()
-
-                    if st.button(
-                        "Support",
-                        key=f"{selected_provider}_support"
-                    ):
-                        st.session_state.current_page = "Support"
-
-                    if st.button(
-                        "Contact",
-                        key=f"{selected_provider}_contact"
-                    ):
-                        st.session_state.current_page = "Contact"
-
 
 
 # HOMEPAGE
@@ -576,6 +487,9 @@ def show_welcome_screen():
     </p>
     """)
 
+    if st.toggle("Open utility assistance", key="eido_home_support"):
+        st.caption("Name a provider in your question. You can name more than one to see separate answers.")
+        show_chat_interface(None, mode=mode)
 
     apply_divider()
     show_footer()
@@ -583,30 +497,10 @@ def show_welcome_screen():
 
 # APPLICATION ROUTING
 
-
-if selected_provider == "JPS":
-
-    select_provider()
-    show_jps(mode=mode)
-
-elif selected_provider == "Digicel":
-
-    select_provider()
-    show_digicel(mode=mode)
-
-elif selected_provider == "Flow":
-
-    select_provider()
-    show_flow(mode=mode)
-
-elif selected_provider == "NWC":
-
-    select_provider()
-    show_nwc(mode=mode)
-
+if provider_screen:
+    show_sidebar_navigation(selected_provider)
+    provider_screen(mode=mode)
 else:
     show_welcome_screen()
-
     if mode == "demo":
         show_prototype_notice()
-

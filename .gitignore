@@ -7,3 +7,14 @@ __pycache__/
 !.env.example
 .streamlit/secrets.toml
 .pytest_cache/
+/.eido-local-backups/
+/.eido-embedding-cache/
+/.eido-eval/
+/.eido-browser/
+/.ollama/
+*.gguf
+*.safetensors
+*.log
+/private_bills/
+/data/private_bills/
+/.vscode/settings.local.json

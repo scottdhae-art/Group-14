@@ -1,4 +1,6 @@
 import streamlit as st
+from components.bill_upload import show_bill_upload
+from components.demo_billing import show_demo_billing
 from components.chat_interface import show_chat_interface
 from modules.bill_calculator import MAX_DEMO_USAGE_KWH, SampleBill
 from components.theme import apply_divider
@@ -217,7 +219,9 @@ def show_jps(*, mode="production"):
     # CHATBOT
     if mode == "demo":
         show_sample_bill()
+        show_demo_billing()
     show_chat_interface("JPS", mode=mode)
+    show_bill_upload("JPS", mode=mode)
     
     # DIVIDER
     apply_divider()
