@@ -494,7 +494,7 @@ def show_welcome_screen():
 
         <p>
             Get quick, reliable answers about your services,
-            bills, and more — all in one place.
+            bills, and more all in one place.
         </p>
 
     </div>
