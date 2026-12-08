@@ -117,34 +117,93 @@ def _show_bill(state, scope):
 
 def show_bill_upload(provider, *, mode):
     scope = (provider.upper(), mode)
-    with st.expander("Analyse a bill"):
-        st.subheader("Upload Utility Bill")
-        st.caption(
-            f"Use a text PDF or UTF-8 TXT up to {MAX_BILL_UPLOAD_MB} MB and {MAX_BILL_PDF_PAGES} PDF pages. "
-            "Use fictional bills for classroom testing. An account or service identifier is used privately only to match historical bills."
-        )
-        if st.session_state.get(HISTORY_KEY):
-            st.button("Clear entire bill history", key="clear_all_bill_history", on_click=_clear_all_bills)
-        uploaded = st.file_uploader(
-            f"Upload a {provider} bill",
-            type=("pdf", "txt"),
-            key=_uploader_key(scope),
-            on_change=_discard_analysis,
-        )
-        if uploaded is None:
-            return
-        st.session_state[UPLOAD_ID_KEY] = uploaded.file_id
-        st.button("Clear bill", key=f"clear_bill_{scope[0]}_{mode}", on_click=_clear_upload)
-        if STATE_KEY not in st.session_state:
-            try:
-                bill = analyze_bill(uploaded.name, uploaded.getvalue(), provider, comparison_key=comparison_key())
-            except BillError as error:
-                st.session_state[STATE_KEY] = {"error": str(error)}
+    
+        # BILL READING STYLING
+    st.markdown(
+        """
+        <style>
+
+
+        .st-key-eido-bill-panel {
+            background-color: #100B1A;
+            border: 1px solid #C66BDA;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 0 15px rgba(190, 90, 255, 0.3);
+        }
+
+
+        .st-key-eido-bill-panel h2,
+        .st-key-eido-bill-panel h3 {
+            color: #F5F1FA !important;
+            font-family: inherit !important;
+            font-weight: 700 !important;
+        }
+
+
+        .st-key-eido-bill-panel [data-testid="stMetric"] {
+            background-color: #171022;
+            border: 1px solid #75418A;
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+
+        .st-key-eido-bill-panel [data-testid="stMetricValue"] {
+            font-size: 1.35rem !important;
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            overflow-wrap: anywhere !important;
+        }
+
+.st-key-eido-bill-panel [data-testid="stMetricLabel"] {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+
+
+        .st-key-eido-bill-panel [data-testid="stExpander"] {
+            background-color: #100B1A;
+            border: 1px solid #75418A;
+            border-radius: 14px;
+        }
+
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+    
+    with st.container(key="eido-bill-panel"):
+        with st.expander("Analyse a bill"):
+            st.subheader("Upload Utility Bill")
+            st.caption(
+                f"Use a text PDF or UTF-8 TXT up to {MAX_BILL_UPLOAD_MB} MB and {MAX_BILL_PDF_PAGES} PDF pages. "
+                "Use fictional bills for classroom testing. An account or service identifier is used privately only to match historical bills."
+            )
+            if st.session_state.get(HISTORY_KEY):
+                st.button("Clear entire bill history", key="clear_all_bill_history", on_click=_clear_all_bills)
+            uploaded = st.file_uploader(
+                f"Upload a {provider} bill",
+                type=("pdf", "txt"),
+                key=_uploader_key(scope),
+                on_change=_discard_analysis,
+            )
+            if uploaded is None:
+                return
+            st.session_state[UPLOAD_ID_KEY] = uploaded.file_id
+            st.button("Clear bill", key=f"clear_bill_{scope[0]}_{mode}", on_click=_clear_upload)
+            if STATE_KEY not in st.session_state:
+                try:
+                    bill = analyze_bill(uploaded.name, uploaded.getvalue(), provider, comparison_key=comparison_key())
+                except BillError as error:
+                    st.session_state[STATE_KEY] = {"error": str(error)}
+                else:
+                    st.session_state[STATE_KEY] = {"bill": bill, "answers": []}
+            state = st.session_state[STATE_KEY]
+            if "error" in state:
+                st.warning(state["error"])
             else:
-                st.session_state[STATE_KEY] = {"bill": bill, "answers": []}
-        state = st.session_state[STATE_KEY]
-        if "error" in state:
-            st.warning(state["error"])
-        else:
-            st.caption("File type and readable text validated.")
-            _show_bill(state, scope)
+                st.caption("File type and readable text validated.")
+                _show_bill(state, scope)
