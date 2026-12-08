@@ -12,13 +12,13 @@ MARKDOWN_PUNCTUATION = re.compile(r"([\\`*_{}\[\]()#+\-.!|>~<])")
 def show_chat_interface(provider, *, mode="production"):
     name = provider or "Utility"
 
+
     # CHATBOT STYLING
     st.markdown(
         """
         <style>
         
         
-        /* FLOATING CHAT BUTTON - PARENT CONTAINER */
         div[data-testid="stElementContainer"]:has(
             div[data-testid="stPopover"]
         ) {
@@ -32,13 +32,12 @@ def show_chat_interface(provider, *, mode="production"):
             z-index: 99999 !important;
         }
 
-        /* POPOVER CONTAINER */
         div[data-testid="stPopover"] {
             width: 65px !important;
             height: 65px !important;
         }
 
-        /* CHAT ICON BUTTON */
+
         div[data-testid="stPopover"] button {
             width: 65px !important;
             height: 65px !important;
@@ -64,15 +63,14 @@ def show_chat_interface(provider, *, mode="production"):
                 0 0 25px rgba(255, 100, 200, 0.4) !important;
         }
 
-        /* HOVER EFFECT */
+
         div[data-testid="stPopover"] button:hover {
             background: #D65DB1 !important;
             transform: scale(1.08);
         }
 
 
-    
-        /* CHAT WINDOW */
+
         div[data-testid="stPopoverBody"] {
             background: #100B1A;
             border: 1px solid #C66BDA;
@@ -81,7 +79,16 @@ def show_chat_interface(provider, *, mode="production"):
                 0 0 15px rgba(190, 90, 255, 0.3);
         }
 
-        /* CHAT HEADING */
+
+        .st-key-eido-chat-panel {
+            background-color: #100B1A !important;
+            border: 1px solid #C66BDA !important;
+            border-radius: 18px !important;
+            box-shadow:
+                0 0 15px rgba(190, 90, 255, 0.3) !important;
+        }
+
+
         .chat-heading {
             color: #F9F5FF;
             font-size: 25px;
@@ -89,14 +96,14 @@ def show_chat_interface(provider, *, mode="production"):
             margin-bottom: 5px;
         }
 
-        /* CHAT DESCRIPTION */
+
         .chat-description {
             color: #D8CDE5;
             font-size: 14px;
             margin-bottom: 15px;
         }
 
-        /* CHAT MESSAGES */
+
         [data-testid="stChatMessage"] {
             background: rgba(22, 15, 35, 0.85);
             border: 1px solid #9E5BC9;
@@ -108,14 +115,14 @@ def show_chat_interface(provider, *, mode="production"):
                 0 0 10px rgba(170, 80, 255, 0.18);
         }
 
-        /* MESSAGE TEXT */
+
         [data-testid="stChatMessage"] p {
             color: #F8F2FF;
             font-size: 14px;
             line-height: 1.5;
         }
 
-        /* CHAT INPUT */
+
         [data-testid="stChatInput"] {
             border: 1.5px solid #D66DCB;
             border-radius: 25px;
@@ -134,7 +141,7 @@ def show_chat_interface(provider, *, mode="production"):
             color: #D5B5E8 !important;
         }
 
-        /* CLEAR CONVERSATION */
+
         div.stButton > button {
             background: transparent;
             color: #E8C5FF;
@@ -152,7 +159,13 @@ def show_chat_interface(provider, *, mode="production"):
         unsafe_allow_html=True
     )
 
-    panel = st.popover("💬", help="Chat with Eido") if provider else st.container(border=True)
+
+    panel = (
+        st.popover("💬", help="Chat with Eido")
+        if provider
+        else st.container(key="eido-chat-panel", border=True)
+    )
+    
     with panel:
 
         # CHAT HEADING
@@ -265,4 +278,3 @@ def show_chat_interface(provider, *, mode="production"):
                 },
             ])
             st.rerun()
-
